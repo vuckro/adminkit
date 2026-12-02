@@ -413,3 +413,95 @@ body.adminkit #wpbody.happyfiles-mounted #happyfiles-actions [aria-label]::after
 body.adminkit #wpbody.happyfiles-mounted #happyfiles-header {
 	padding-block-end: calc(var(--ak-space-l) + var(--ak-space-m));
 }
+
+/* ===== Table drag handle vs. centered checkbox =====
+   HappyFiles injects a dashicons-move ::after handle at top:32px; left:11px on
+   #the-list .check-column, assuming WP's default top-aligned checkbox. AdminKit
+   vertically centers table cells, so the handle lands on top of the checkbox.
+   Widen the column and park the grip to the checkbox's inline-start. */
+body.adminkit #happyfiles-sidebar + #wpbody-content .wrap form table .check-column {
+	width: 56px;
+	padding-inline-start: 30px;
+}
+
+body.adminkit #happyfiles-sidebar + #wpbody-content .wrap form table #the-list .check-column::after {
+	inset-inline-start: 8px;
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+/* ===== Delete-confirmation modal actions =====
+   Host CSS paints `.actions button { color: var(--hf-bg-dark) }`. Since
+   --hf-bg-dark maps to --ak-elevated, the button label turns dark-on-dark in
+   dark mode. Route action buttons to AdminKit's button and danger tokens. */
+body.adminkit #happyfiles-delete-confirmation .actions {
+	background-color: var(--ak-surface);
+	border-top-color: var(--ak-border);
+}
+
+body.adminkit #happyfiles-delete-confirmation .actions button {
+	background-color: var(--ak-btn-bg);
+	border-color: var(--ak-btn-border, var(--ak-border));
+	color: var(--ak-btn-text, var(--ak-text));
+}
+
+body.adminkit #happyfiles-delete-confirmation .actions button:hover,
+body.adminkit #happyfiles-delete-confirmation .actions button:focus-visible {
+	background-color: var(--ak-btn-hover-bg);
+	border-color: var(--ak-btn-hover-border);
+	color: var(--ak-heading);
+}
+
+body.adminkit #happyfiles-delete-confirmation .actions button.delete {
+	background-color: var(--ak-error-subtle);
+	border-color: color-mix(in srgb, var(--ak-error) 35%, var(--ak-border));
+	color: var(--ak-error);
+}
+
+body.adminkit #happyfiles-delete-confirmation .actions button.delete:hover,
+body.adminkit #happyfiles-delete-confirmation .actions button.delete:focus-visible {
+	background-color: var(--ak-danger-solid, var(--ak-error));
+	border-color: var(--ak-danger-solid, var(--ak-error));
+	color: var(--ak-on-accent);
+}
+
+/* ===== Context menu icons, hover & color popover =====
+   Host CSS sets `ul > li > i { opacity: 0.4; width: 10px }` (dim and cramped in
+   dark mode), hovers with `--hf-bg-light` (identical to the menu surface), and
+   hardcodes `#fff` on the color-swatch popover. */
+body.adminkit #happyfiles-context-menu li {
+	border-bottom-color: var(--ak-border);
+	color: var(--ak-text);
+}
+
+body.adminkit #happyfiles-context-menu li:hover:not(.color-folder, .zip-files) {
+	background-color: var(--ak-hover-bg);
+	color: var(--ak-heading);
+}
+
+body.adminkit #happyfiles-context-menu li.delete:hover {
+	background-color: var(--ak-danger-solid, var(--ak-error));
+	color: var(--ak-on-accent);
+}
+
+body.adminkit #happyfiles-context-menu ul > li > i {
+	opacity: 0.85;
+	width: 16px;
+	text-align: center;
+	color: var(--ak-text-muted);
+}
+
+body.adminkit #happyfiles-context-menu li:hover > i {
+	opacity: 1;
+	color: currentColor;
+}
+
+body.adminkit #happyfiles-context-menu li.color-folder .input input {
+	background-color: var(--ak-input-bg);
+	color: var(--ak-text);
+}
+
+body.adminkit #happyfiles-context-menu li.color-folder .colors {
+	background-color: var(--ak-surface);
+	border: 1px solid var(--ak-border);
+}
