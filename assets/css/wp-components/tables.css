@@ -566,6 +566,33 @@ body.adminkit .ak-table-scroll:focus-visible {
 	outline: 2px solid var(--ak-focus);
 	outline-offset: 2px;
 }
+
+/* Horizontal scroll edge fade — signals offscreen columns at left/right
+   without hardcoding a surface color (works in Light, Dark, hover, and
+   selected rows). Toggled via --ak-scroll-fade-start / -end from JS. */
+body.adminkit .ak-table-scroll.is-scroll-left,
+body.adminkit .ak-table-scroll.is-scroll-right {
+	-webkit-mask-image: linear-gradient(
+		to right,
+		transparent,
+		black var(--ak-scroll-fade-start, 0px),
+		black calc(100% - var(--ak-scroll-fade-end, 0px)),
+		transparent
+	);
+	mask-image: linear-gradient(
+		to right,
+		transparent,
+		black var(--ak-scroll-fade-start, 0px),
+		black calc(100% - var(--ak-scroll-fade-end, 0px)),
+		transparent
+	);
+}
+body.adminkit .ak-table-scroll.is-scroll-left {
+	--ak-scroll-fade-start: 28px;
+}
+body.adminkit .ak-table-scroll.is-scroll-right {
+	--ak-scroll-fade-end: 28px;
+}
 body.adminkit .tablenav-pages.one-page .pagination-links { display: none; }
 
 /* Plugin-install page wraps its featured / popular / etc. tab content in

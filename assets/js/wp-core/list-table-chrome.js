@@ -56,6 +56,20 @@
 	var scrolls = document.querySelectorAll('.ak-table-scroll');
 	var heading = document.querySelector('.wrap h1');
 	if (heading && !heading.id) heading.id = 'ak-table-heading';
+	function updateScrollFade(el) {
+		var overflow = el.scrollWidth > el.clientWidth + 1;
+		if (!overflow) {
+			el.classList.remove('is-scroll-left', 'is-scroll-right');
+			return;
+		}
+		var isRtl = window.getComputedStyle(el).direction === 'rtl';
+		var sl = Math.abs(el.scrollLeft);
+		var maxScroll = el.scrollWidth - el.clientWidth;
+		var canLeft = isRtl ? sl < maxScroll - 1 : el.scrollLeft > 1;
+		var canRight = isRtl ? sl > 1 : el.scrollLeft + el.clientWidth < el.scrollWidth - 1;
+		el.classList.toggle('is-scroll-left', canLeft);
+		el.classList.toggle('is-scroll-right', canRight);
+	}
 	function setQEWidth(el) {
 		el.style.setProperty('--ak-qe-w', el.clientWidth + 'px');
 		if (el.scrollWidth > el.clientWidth + 1) {
@@ -67,7 +81,13 @@
 			el.removeAttribute('role');
 			el.removeAttribute('aria-labelledby');
 		}
+		updateScrollFade(el);
 	}
+	document.addEventListener('scroll', function (e) {
+		if (e.target && e.target.classList && e.target.classList.contains('ak-table-scroll')) {
+			updateScrollFade(e.target);
+		}
+	}, { capture: true, passive: true });
 	if (window.ResizeObserver) {
 		var ro = new ResizeObserver(function (entries) {
 			entries.forEach(function (e) { setQEWidth(e.target); });
