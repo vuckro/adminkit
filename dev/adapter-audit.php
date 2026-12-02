@@ -44,6 +44,7 @@ $BUDGET = array(
 	'gutenberg'         => 8,
 	'fluent-smtp'       => 6,
 	'happyfiles'        => 6,
+	'etch'              => 5, // Etch's Gutenberg block-inspector media-picker card, divider, and empty-state hint hardcode React inline styles (#fff / #ddd / #666).
 	'wp-migrate-db-pro' => 7, // Host forces !important on .nav-item-active a, .subnav-item-active a, and .wpmdb-backups hr, plus inline stroke/fill attributes on action SVGs and .btn.new-migration + icon.
 	'fluentform'        => 7,   // bundled OLD Element UI hardcodes hex everywhere (Tier B by selector); the !important beat host `!important` literals (checked-checkbox label, table row-hover transparent, form-selector focus #0e121b, conversational-editor well #fafafa, .mb-4 margin-utility reset)
 	'acf'               => 17, // ACF forces !important on btn labels, postbox titles, open-field handle links, field-type picker option states, options-page dropdown border + file-selector-button label (hex col = #acf-* id selectors, not colors)

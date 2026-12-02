@@ -61,6 +61,12 @@ class AdminKit_Integration_Etch extends AdminKit_Integration_Base {
 			'context'   => 'admin',
 			'condition' => array( __CLASS__, 'owns_screen' ),
 		) );
+		AdminKit_Assets::register( array(
+			'handle'  => 'adminkit-etch-editor',
+			'src'     => 'inc/integrations/plugins/etch/css/editor.css',
+			'deps'    => array( AdminKit_Assets::TOKENS_HANDLE ),
+			'context' => 'editor',
+		) );
 	}
 
 	/** @return void */

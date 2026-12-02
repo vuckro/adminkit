@@ -1,0 +1,27 @@
+/* Etch block-editor inspector overrides (Gutenberg / Site Editor).
+ *
+ * Etch's `etch/classes/Assets/WpScript/build/index.js` renders media-picker
+ * cards (`Fp` / media-ID control), dividers, and empty-state hints inside
+ * `.components-panel__body` with inline `#fff` / `#ddd` / `#666` styles that
+ * ignore dark mode. Override those inline surfaces with AdminKit tokens.
+ */
+
+/* Media-picker card (`src` / media ID) inside HTML Attributes or block panels.
+   Scope to `[style*="background-color"]` so `.components-base-control`
+   inputs that share `.etch-html-attributes-panel-attributes-name` stay flat. */
+body.block-editor-page.adminkit .block-editor-block-inspector .etch-html-attributes-panel-attributes-name[style*="background-color"],
+body.block-editor-page.adminkit .block-editor-block-inspector .components-panel__body div[style*="background-color: rgb(255, 255, 255)"] {
+	background-color: var( --ak-surface-muted ) !important;
+	border-color: var( --ak-border ) !important;
+	border-radius: var( --ak-radius-s ) !important;
+}
+
+/* Horizontal divider above the "Attribute Name" form */
+body.block-editor-page.adminkit .block-editor-block-inspector .components-panel__body div[style*="background-color: rgb(221, 221, 221)"] {
+	background-color: var( --ak-border ) !important;
+}
+
+/* Empty-attributes hint ("No attributes defined.") */
+body.block-editor-page.adminkit .block-editor-block-inspector .components-panel__body p[style*="color: rgb(102, 102, 102)"] {
+	color: var( --ak-text-muted ) !important;
+}
