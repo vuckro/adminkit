@@ -66,6 +66,7 @@ body.adminkit .form-table td p.description {
    paragraphs (Tools → Export, taxonomy add-forms). WP hardcodes #646970;
    only the `.form-table` variant above was mapped, leaving these unstyled. */
 body.adminkit p.description,
+body.adminkit .wrap .description,
 body.adminkit .form-wrap p {
 	color: var(--ak-text-muted);
 }

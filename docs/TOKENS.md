@@ -47,3 +47,15 @@ provider, en desktop et mobile, sans cibler les classes générées de WordPress
 - Les règles `.widefat:not(.wp-list-table)` possèdent les tableaux génériques ; `.wp-list-table` possède les listes natives. Le chrome global ne remet pas leurs bordures à zéro.
 
 `php dev/css-contract.php` bloque la réutilisation des aplats comme texte d’accent et le retour des collisions de propriété des tableaux. Les garde-fous sont complétés par les tests navigateur des deux thèmes et des palettes.
+
+## Plugins compatibles AdminKit (double rendu)
+
+Pour qu’un plugin WordPress fonctionne proprement en WordPress natif tout en adoptant automatiquement le design system AdminKit (modes clair/sombre et couleurs d’accent) dès qu’AdminKit est activé :
+
+1. **S’appuyer sur le balisage natif WordPress** : `.wrap`, `.card`, `.postbox`, `.wp-list-table`, `.row-actions` (avec séparateur ` | ` placé à l’intérieur de chaque `<span>` non terminal), `.button.button-link-delete`, `.description`, `.nav-tab-wrapper` et `paginate_links()`.
+2. **Utiliser `var(--ak-*, <fallback-wp>)`** dans les feuilles CSS propres au plugin pour toute couleur de texte, fond, bordure, rayon ou typographie :
+   - Surfaces et bordures : `--ak-bg`, `--ak-surface`, `--ak-elevated`, `--ak-surface-muted`, `--ak-hover-bg`, `--ak-border`, `--ak-border-strong`.
+   - Textes et liens : `--ak-heading`, `--ak-text`, `--ak-text-muted`, `--ak-text-subtle`, `--ak-primary-text`.
+   - Sémantique : `--ak-success` / `--ak-success-subtle` / `--ak-success-border` / `--ak-success-solid`, `--ak-warning` / `--ak-warning-subtle` / `--ak-warning-border`, `--ak-error` / `--ak-error-subtle` / `--ak-error-border` / `--ak-danger-solid`.
+   - Géométrie : `--ak-card-radius`, `--ak-radius-s`, `--ak-control-height`, `--ak-font-mono`, `--ak-text-xs`, `--ak-text-s`.
+3. **Éviter les styles inline colorés** (`style="color:#...;background:#..."`) dans le HTML généré par PHP : préférer des classes sémantiques en CSS avec repli natif.

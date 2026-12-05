@@ -114,7 +114,11 @@ body.adminkit .wp-list-table tbody tr:has(> .check-column input[type="checkbox"]
 body.adminkit .wp-list-table #the-list tr:has(> .check-column input[type="checkbox"]:checked) > .check-column {
 	box-shadow: inset 2px 0 0 var(--ak-primary);
 }
-body.adminkit .wp-list-table .row-title { font-weight: 500; }
+body.adminkit .wp-list-table .row-title {
+	font-weight: 500;
+	color: var(--ak-heading);
+	text-decoration: none;
+}
 body.adminkit .wp-list-table :is(.column-posts, .column-comments, .column-date) { font-variant-numeric: tabular-nums; }
 
 /* Native bulk/filter/pagination controls share the same card, outside the scroll area. */
@@ -176,6 +180,9 @@ body.adminkit .wp-list-table td.username strong a:focus {
 	background-color: transparent;
 	border-color: transparent;
 	color: var(--ak-heading);
+	text-decoration: underline;
+	text-underline-offset: 0.18em;
+	text-decoration-thickness: 1px;
 }
 
 /* Keep the avatar beside the complete identity block. Actions share the
@@ -384,7 +391,7 @@ body.adminkit .tablenav .tablenav-pages-navspan {
 
 /* Center arrow glyphs independently of native text baselines. Both live links
    and disabled spans retain equal hit areas; mobile gets the native 40px target. */
-body.adminkit .tablenav .tablenav-pages :is(.button, .tablenav-pages-navspan) {
+body.adminkit .tablenav .tablenav-pages :is(.button, .tablenav-pages-navspan, .page-numbers) {
  display: inline-flex;
  align-items: center;
  justify-content: center;
@@ -394,9 +401,17 @@ body.adminkit .tablenav .tablenav-pages :is(.button, .tablenav-pages-navspan) {
  padding: 0 calc(8px * var(--ak-space-scale, 1));
  margin: 0;
  line-height: 1;
+ text-decoration: none;
+ font-variant-numeric: tabular-nums;
+}
+body.adminkit .tablenav .tablenav-pages span.page-numbers.dots {
+ background: transparent;
+ border-color: transparent;
+ color: var(--ak-text-muted);
+ min-width: 24px;
 }
 @media (max-width: 782px) {
- body.adminkit .tablenav .tablenav-pages :is(.button, .tablenav-pages-navspan) {
+ body.adminkit .tablenav .tablenav-pages :is(.button, .tablenav-pages-navspan, .page-numbers) {
   min-width: 40px;
   min-height: 40px;
  }

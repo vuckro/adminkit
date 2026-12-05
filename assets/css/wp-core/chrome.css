@@ -210,7 +210,7 @@ body.adminkit .wrap h1.wp-heading-inline {
    inside random widgets / plugin pages / React UIs stay near-black
    on a dark surface. Exclude [class~="editor-styles-wrapper"] so
    non-iframed Gutenberg canvases keep their front-end theme colors. */
-body.adminkit :where(:is(h1, h2, h3):not([class~="editor-styles-wrapper"] *, .edit-site-layout__sidebar *, .edit-site-layout__sidebar-region *, .edit-site-sidebar-navigation-screen *)) {
+body.adminkit :where(:is(h1, h2, h3, h4):not([class~="editor-styles-wrapper"] *, .edit-site-layout__sidebar *, .edit-site-layout__sidebar-region *, .edit-site-sidebar-navigation-screen *)) {
 	color: var(--ak-heading);
 }
 
@@ -1416,6 +1416,8 @@ body.adminkit #adminmenu .ak-empty-submenu > .menu-top .wp-menu-name::after {
 
 body.adminkit a {
 	color: var(--ak-text);
+	text-underline-offset: 0.18em;
+	text-decoration-thickness: 1px;
 }
 
 body.adminkit a:hover,
@@ -1559,6 +1561,26 @@ body.adminkit .card {
 	box-shadow: var(--ak-card-shadow);
 }
 
+body.adminkit a.card {
+	text-decoration: none;
+	transition: border-color var(--ak-duration-fast) var(--ak-ease-standard), background-color var(--ak-duration-fast) var(--ak-ease-standard);
+}
+
+body.adminkit a.card:hover {
+	border-color: var(--ak-border-strong);
+	background: var(--ak-elevated);
+	color: var(--ak-text);
+}
+
+body.adminkit a.card:focus-visible {
+	outline: var(--wk-focus-width) solid var(--ak-focus);
+	outline-offset: var(--wk-focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body.adminkit a.card { transition: none; }
+}
+
 body.adminkit .welcome-panel {
 	background: var(--ak-card-bg);
 	border-color: var(--ak-card-border);
@@ -1573,4 +1595,5 @@ body.adminkit .wrap kbd,
 body.adminkit .wrap pre {
 	background: var(--ak-elevated);
 	color: var(--ak-text);
+	border-radius: calc(4px * var(--ak-radius-scale, 1));
 }
