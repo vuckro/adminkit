@@ -529,7 +529,8 @@ class AdminKit_Menu_Renderer {
 				continue;
 			}
 			$sel  = $target . ' .wp-menu-image';
-			$css .= $sel . '{box-sizing:border-box;width:36px;height:34px;line-height:34px;text-align:center}';
+			$css .= $sel . '{display:block;box-sizing:border-box;width:36px;height:34px;line-height:34px;text-align:center}';
+			$css .= $sel . ' > svg{display:none}';
 			$css .= $sel . '::before{content:"";display:inline-block;width:20px;height:20px;margin:0;padding:0;'
 				. 'vertical-align:middle;position:relative;top:-2px;' . $mask . '}';
 		}

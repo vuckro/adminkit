@@ -314,6 +314,7 @@ class AdminKit_Core_Menu_Icons {
 			'.view-switch .view-list::before' => 'list',
 			'.view-switch .view-grid::before' => 'grid-2x2',
 		);
+		$css .= 'body.adminkit #collapse-button .collapse-button-icon > svg{display:none}';
 		foreach ( $special as $selector => $name ) {
 			$css .= 'body.adminkit ' . $selector . '{content:"";display:inline-block;width:18px;height:18px;' . AdminKit_Icons::mask( AdminKit_Icons::svg( $name ) ) . '}';
 		}
@@ -391,7 +392,8 @@ class AdminKit_Core_Menu_Icons {
 	 */
 	private static function menu_css() {
 		$css = '';
-		foreach ( self::menu_icon_map() as $class => $svg ) {
+		$map = self::menu_icon_map();
+		foreach ( $map as $class => $svg ) {
 			if ( '' === $svg || ! is_string( $svg ) ) {
 				continue;
 			}
@@ -407,6 +409,28 @@ class AdminKit_Core_Menu_Icons {
 			// hair low next to the menu label; a 2px relative lift optically aligns the
 			// icon with the text (purely visual — `top` doesn't shift layout).
 			$css .= $sel . '::before{content:"";display:inline-block;width:20px;height:20px;margin:0;padding:0;'
+				. 'vertical-align:middle;position:relative;top:-2px;' . AdminKit_Icons::mask( $svg ) . '}';
+		}
+
+		// WordPress 7.2+ replaces mapped dashicons in menu-header.php with inline
+		// `<svg>` inside `.wp-menu-image.dashicons-before.svg-icon` and omits the
+		// `dashicons-*` class from the DOM, while keeping the dashicon string in
+		// `$GLOBALS['menu'][$pos][6]`. Target those items by menu ID, hide the WP
+		// inline SVG, and paint our masked `::before` in its place.
+		foreach ( (array) ( $GLOBALS['menu'] ?? array() ) as $item ) {
+			if ( empty( $item[5] ) || empty( $item[6] ) || ! is_string( $item[6] ) ) {
+				continue;
+			}
+			$svg = $map[ $item[6] ] ?? '';
+			if ( '' === $svg || ! is_string( $svg ) ) {
+				continue;
+			}
+			$menu_id = preg_replace( '/[^a-zA-Z0-9_:.]/', '-', (string) $item[5] );
+			$menu_id = str_replace( array( ':', '.' ), array( '\:', '\.' ), $menu_id );
+			$sel     = '#adminmenu #' . $menu_id . ' .wp-menu-image.svg-icon';
+			$css    .= $sel . '{display:block;box-sizing:border-box;width:36px;height:34px;line-height:34px;text-align:center}';
+			$css    .= $sel . ' > svg{display:none}';
+			$css    .= $sel . '::before{content:"";display:inline-block;width:20px;height:20px;margin:0;padding:0;'
 				. 'vertical-align:middle;position:relative;top:-2px;' . AdminKit_Icons::mask( $svg ) . '}';
 		}
 
@@ -453,7 +477,8 @@ class AdminKit_Core_Menu_Icons {
 				continue;
 			}
 			$box  = '#adminmenu #toplevel_page_' . $slug . ' .wp-menu-image';
-			$css .= $box . '{background-image:none !important;box-sizing:border-box;width:36px;height:34px;line-height:34px;text-align:center}';
+			$css .= $box . '{display:block;background-image:none !important;box-sizing:border-box;width:36px;height:34px;line-height:34px;text-align:center}';
+			$css .= $box . ' > svg{display:none}';
 			$css .= $box . '::before{content:"";display:inline-block;width:20px;height:20px;margin:0;padding:0;'
 				. 'vertical-align:middle;position:relative;top:-2px;' . AdminKit_Icons::mask( $svg ) . '}';
 		}

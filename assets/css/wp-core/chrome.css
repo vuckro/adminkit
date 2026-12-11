@@ -270,11 +270,14 @@ body.adminkit.folded #adminmenu .wp-submenu-head:hover {
 }
 
 body.adminkit #adminmenu li.menu-top:hover .wp-menu-image::before,
-body.adminkit #adminmenu li.menu-top:focus-within .wp-menu-image::before {
+body.adminkit #adminmenu li.menu-top:focus-within .wp-menu-image::before,
+body.adminkit #adminmenu li.menu-top:hover .wp-menu-image.svg-icon,
+body.adminkit #adminmenu li.menu-top:focus-within .wp-menu-image.svg-icon {
 	color: var(--ak-heading);
 }
 
-body.adminkit #adminmenu .wp-menu-image::before {
+body.adminkit #adminmenu .wp-menu-image::before,
+body.adminkit #adminmenu .wp-menu-image.svg-icon {
 	color: var(--ak-icon);
 }
 
@@ -337,7 +340,9 @@ body.adminkit #adminmenu li.wp-has-current-submenu .wp-submenu .wp-submenu-head 
    so it follows `color` — accent in both modes; the native dashicon FONT glyph
    (feature OFF) is coloured the same way, so this one rule covers both. */
 body.adminkit #adminmenu li.current a.menu-top .wp-menu-image::before,
-body.adminkit #adminmenu li.wp-has-current-submenu .wp-menu-image::before {
+body.adminkit #adminmenu li.wp-has-current-submenu .wp-menu-image::before,
+body.adminkit #adminmenu li.current a.menu-top .wp-menu-image.svg-icon,
+body.adminkit #adminmenu li.wp-has-current-submenu .wp-menu-image.svg-icon {
 	color: var(--ak-icon-active) !important;
 }
 
@@ -1267,7 +1272,9 @@ body.adminkit .subsubsub li.mine .count {
 body.adminkit :is(.ak-dash__greeting, .ak-dash__actions, .ak-dash__adminkit-ic, .ak-dash__rc-icon, .ak-post-preview--empty) svg { color: var(--ak-icon); }
 body.adminkit #collapse-button .collapse-button-icon { color: var(--ak-icon); }
 body.adminkit #adminmenu li.menu-top:hover .wp-menu-image::before,
-body.adminkit #adminmenu li.menu-top:focus-within .wp-menu-image::before { color: var(--ak-icon-active); }
+body.adminkit #adminmenu li.menu-top:focus-within .wp-menu-image::before,
+body.adminkit #adminmenu li.menu-top:hover .wp-menu-image.svg-icon,
+body.adminkit #adminmenu li.menu-top:focus-within .wp-menu-image.svg-icon { color: var(--ak-icon-active); }
 
 body.adminkit .ak-dash__actions .ak-btn--primary svg { color: var(--ak-on-accent); }
 
@@ -1311,8 +1318,10 @@ body.adminkit #adminmenu :is(a, li.menu-top) {
 
 /* WP keeps .opensub for a short closing delay and paints its icon white even
    after :hover ends. Cover that native state rather than flashing through it. */
-body.adminkit #adminmenu li.menu-top .wp-menu-image::before { color: var(--ak-icon); }
-body.adminkit #adminmenu li.menu-top:is(:hover, :focus-within, .opensub) .wp-menu-image::before { color: var(--ak-icon-active); }
+body.adminkit #adminmenu li.menu-top .wp-menu-image::before,
+body.adminkit #adminmenu li.menu-top .wp-menu-image.svg-icon { color: var(--ak-icon); }
+body.adminkit #adminmenu li.menu-top:is(:hover, :focus-within, .opensub) .wp-menu-image::before,
+body.adminkit #adminmenu li.menu-top:is(:hover, :focus-within, .opensub) .wp-menu-image.svg-icon { color: var(--ak-icon-active); }
 
 /* Mobile navigation overlays the workspace instead of pushing it off screen. */
 .ak-admin-menu-scrim { display:none; }
