@@ -1,0 +1,12 @@
+/* Same-origin TinyMCE document inside Fluent Forms 7.x modern admin. */
+body.mce-content-body {
+	background: var( --ak-input-bg );
+	color: var( --ak-text );
+	font-family: var( --ak-font-body );
+	font-size: var( --ak-text-m );
+	line-height: 1.6;
+	caret-color: var( --ak-primary );
+}
+body :where(*) { color: inherit; }
+a:not([style*="color"]) { color: var( --ak-primary-text ); }
+::selection { background: var( --ak-primary-subtle ); color: var( --ak-heading ); }

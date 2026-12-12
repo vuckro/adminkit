@@ -21,6 +21,16 @@ class AdminKit_Integration_Fluent_Smtp {
 	public static function owns_screen( $screen ) { return $screen && 'settings_page_fluent-mail' === $screen->id; }
 }
 class AdminKit_Integration_Fluent_Crm extends AdminKit_Integration_Fluent_Smtp {}
+class AdminKit_Integration_Fluentform {
+	public static $active = true;
+	public static $compatible = true;
+	public static function is_active() { return self::$active; }
+	public static function host_within_tested_range() { return self::$compatible; }
+	public static function slug() { return 'fluentform'; }
+	public static function owns_screen( $screen ) {
+		return $screen && ! empty( $screen->id ) && false !== strpos( $screen->id, 'fluent_forms' );
+	}
+}
 class AdminKit_Integration_Fluent_Boards {
 	public static $active = true;
 	public static $compatible = true;
@@ -86,3 +96,12 @@ AdminKit_Fluent_Theme::enqueue();
 AdminKit_Fluent_Theme::enqueue();
 check_fluent( 1 === AdminKit_Assets::$calls, 'Multiple native hook paths duplicated the bootstrap' );
 echo "OK: Fluent native hook paths enqueue one bootstrap.\n";
+
+// Fluent Forms uses raw substr slugs on fluentform/exclude_js_slugs_from_dequeue rather than regex delimiters.
+$current_filter = 'fluentform/exclude_js_slugs_from_dequeue';
+$current_screen = (object) array( 'id' => 'toplevel_page_fluent_forms' );
+check_fluent( AdminKit_Fluent_Theme::owns_screen( $current_screen ), 'Fluent Forms screen failed bridge ownership' );
+check_fluent( array( '/adminkit/' ) === AdminKit_Fluent_Theme::allow_assets( array() ), 'Fluent Forms screen failed raw slug allowlist' );
+$current_screen = (object) array( 'id' => 'dashboard' );
+check_fluent( array() === AdminKit_Fluent_Theme::allow_assets( array() ), 'Fluent Forms allowlist leaked onto unrelated screen' );
+echo "OK: Fluent Forms exclude_js_slugs_from_dequeue allowlist scoping.\n";

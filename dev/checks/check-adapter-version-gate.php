@@ -250,3 +250,40 @@ check_gate(Test_Fluent_Toolkit_Host::host_within_tested_range(),'FluentHub 2.x m
 Test_Fluent_Toolkit_Host::$version='3.0.0';
 check_gate(!Test_Fluent_Toolkit_Host::host_within_tested_range(),'Untested FluentHub major 3.0.0 must retain native UI');
 echo "OK: FunnelKit host ranges, rewritten/moved routes and native fallbacks.\n";
+
+// Fluent Forms dual 6.x legacy / 7.x modern SPA & Editor routing and version gating.
+if ( ! function_exists( 'wp_unslash' ) ) {
+	function wp_unslash( $value ) { return is_string( $value ) ? stripslashes( $value ) : $value; }
+}
+if ( ! function_exists( 'sanitize_key' ) ) {
+	function sanitize_key( $key ) { return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $key ) ); }
+}
+if ( ! function_exists( 'sanitize_text_field' ) ) {
+	function sanitize_text_field( $str ) { return trim( strip_tags( (string) $str ) ); }
+}
+if ( ! function_exists( 'absint' ) ) {
+	function absint( $maybeint ) { return abs( (int) $maybeint ); }
+}
+require dirname( __DIR__, 2 ) . '/inc/integrations/plugins/fluentform/class-fluentform.php';
+class Test_FluentForm_Host extends AdminKit_Integration_Fluentform {
+	public static $version = '6.2.17';
+	protected static function host_version() { return self::$version; }
+	public static function modern_host() { return static::is_modern_host(); }
+}
+$ff_screen = (object) array( 'id' => 'toplevel_page_fluent_forms' );
+$_GET = array();
+check_gate( Test_FluentForm_Host::host_within_tested_range() && ! Test_FluentForm_Host::modern_host(), 'Fluent Forms 6.2.17 must remain in legacy mode' );
+check_gate( Test_FluentForm_Host::is_legacy_screen( $ff_screen ) && ! Test_FluentForm_Host::is_modern_spa_screen( $ff_screen ) && ! Test_FluentForm_Host::is_modern_editor_screen( $ff_screen ), 'Fluent Forms 6.2.17 must select legacy stylesheet only' );
+Test_FluentForm_Host::$version = '7.0.0';
+check_gate( Test_FluentForm_Host::host_within_tested_range() && Test_FluentForm_Host::modern_host(), 'Fluent Forms 7.0.0 must enable modern host mode' );
+check_gate( Test_FluentForm_Host::is_modern_spa_screen( $ff_screen ) && ! Test_FluentForm_Host::is_modern_editor_screen( $ff_screen ) && ! Test_FluentForm_Host::is_legacy_screen( $ff_screen ), 'Fluent Forms 7.0.0 list screen must load modern SPA CSS only' );
+$_GET = array( 'route' => 'editor', 'form_id' => '1' );
+check_gate( Test_FluentForm_Host::is_modern_editor_screen( $ff_screen ) && ! Test_FluentForm_Host::is_modern_spa_screen( $ff_screen ) && ! Test_FluentForm_Host::is_legacy_screen( $ff_screen ), 'Fluent Forms 7.0.0 editor screen must load editor-modern CSS only' );
+$_GET = array( 'ff_legacy' => '1' );
+check_gate( Test_FluentForm_Host::is_legacy_screen( $ff_screen ) && ! Test_FluentForm_Host::is_modern_spa_screen( $ff_screen ), 'Fluent Forms 7.0.0 ff_legacy=1 must fall back to legacy admin.css' );
+$_GET = array();
+Test_FluentForm_Host::$version = '8.0.0';
+check_gate( ! Test_FluentForm_Host::host_within_tested_range(), 'Untested Fluent Forms 8.0.0 major must pause adapter' );
+$apps = Test_FluentForm_Host::enable_fluenthub_dark_mode( array( 'fluent_forms' => array( 'has_dark_mode' => false ), 'fluent-crm' => array( 'has_dark_mode' => true ) ) );
+check_gate( true === $apps['fluent_forms']['has_dark_mode'] && true === $apps['fluent-crm']['has_dark_mode'], 'FluentHub dark mode opt-in must enable fluent_forms without altering siblings' );
+echo "OK: Fluent Forms 6.x legacy, 7.x modern SPA/Editor, ff_legacy fallback and 8.x pause.\n";

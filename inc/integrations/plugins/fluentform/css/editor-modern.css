@@ -1,0 +1,232 @@
+/* Fluent Forms 7.x modern form editor (`body.ff_editor_modern`, `?page=fluent_forms&route=editor`).
+ *
+ * Covers the `--ffe-*` token layer, editor shell (`#wpbody`, `#wpcontent`, sidebar,
+ * inserter, `.item-actions`, dialogs/popovers) and the `#fluentform_modern_mount.ff_editor_topbar`
+ * host header. Zero `!important` and zero raw hex colors.
+ *
+ * Note: `#form-editor .form-editor--body` stays light on purpose in FF7 so form field
+ * previews remain true-to-site; AdminKit respects that host boundary.
+ */
+
+
+/* ============================================================
+   1. --ffe-* SEMANTIC TOKENS (Light & Dark)
+   ============================================================ */
+
+html body.adminkit.ff_editor_modern,
+html body.adminkit.ff_editor_modern.fluent_theme_dark,
+:root[data-adminkit-theme="dark"] body.adminkit.ff_editor_modern {
+	--ffe-brand: var( --ak-primary );
+	--ffe-brand-weak: var( --ak-primary-subtle );
+	--ffe-surface: var( --ak-surface );
+	--ffe-surface-faint: var( --ak-surface-muted );
+	--ffe-surface-weak: var( --ak-surface-muted );
+	--ffe-surface-soft: var( --ak-elevated );
+	--ffe-surface-deep: var( --ak-primary );
+	--ffe-stroke: var( --ak-border );
+	--ffe-stroke-strong: var( --ak-border-strong );
+	--ffe-text-placeholder: var( --ak-text-subtle );
+	--ffe-text-sub: var( --ak-text-muted );
+	--ffe-text-muted: var( --ak-text-muted );
+	--ffe-text-soft: var( --ak-text );
+	--ffe-text: var( --ak-heading );
+	--ffe-danger: var( --ak-error );
+	--ffe-danger-weak: var( --ak-error-subtle );
+	--ffe-skeleton: var( --ak-surface-muted );
+	--ffe-button-hover-text: var( --ak-heading );
+	--ffe-focus-ring: var( --ak-focus );
+	--ffe-icon-button-hover: var( --ak-hover-bg );
+	--ffe-radius: var( --ak-radius-s );
+	--ffe-shadow-xs: var( --ak-card-shadow );
+	--ffe-shadow: var( --ak-shadow-elevated );
+	--ffe-switch-off: var( --ak-switch-track );
+	--ffe-switch-on: var( --ak-primary );
+	--ffe-switch-knob: var( --ak-on-accent );
+	--ffe-menu-hover: var( --ak-hover-bg );
+	--ffe-info-icon: var( --ak-text-muted );
+
+	/* Topbar SPA tokens */
+	--ff-canvas: var( --ak-bg );
+	--ff-text: var( --ak-heading );
+	--ff-shadow-modal: var( --ak-shadow-elevated );
+	--ff-modal-backdrop-bg: var( --ak-overlay );
+}
+
+/* Re-apply dark --ffe-* variables on floating editor overlays inside the light canvas */
+html:is(.fluent_theme_dark, [data-adminkit-theme="dark"]) body.adminkit.ff_editor_modern #form-editor .form-editor--body :is(.item-actions, .popup-search-element, .editor-inserter__wrapper, .el-dialog__wrapper) {
+	--ffe-brand: var( --ak-primary );
+	--ffe-brand-weak: var( --ak-primary-subtle );
+	--ffe-surface: var( --ak-surface );
+	--ffe-surface-faint: var( --ak-surface-muted );
+	--ffe-surface-weak: var( --ak-surface-muted );
+	--ffe-surface-soft: var( --ak-elevated );
+	--ffe-surface-deep: var( --ak-primary );
+	--ffe-stroke: var( --ak-border );
+	--ffe-stroke-strong: var( --ak-border-strong );
+	--ffe-text-placeholder: var( --ak-text-subtle );
+	--ffe-text-sub: var( --ak-text-muted );
+	--ffe-text-muted: var( --ak-text-muted );
+	--ffe-text-soft: var( --ak-text );
+	--ffe-text: var( --ak-heading );
+	--ffe-danger: var( --ak-error );
+	--ffe-danger-weak: var( --ak-error-subtle );
+	--ffe-skeleton: var( --ak-surface-muted );
+	--ffe-button-hover-text: var( --ak-heading );
+	--ffe-focus-ring: var( --ak-focus );
+	--ffe-icon-button-hover: var( --ak-hover-bg );
+}
+
+
+/* ============================================================
+   2. SHELL, TOPBAR & WP CHROME
+   ============================================================ */
+
+html body.adminkit.ff_editor_modern,
+html body.adminkit.ff_editor_modern #wpbody,
+html body.adminkit.ff_editor_modern #wpcontent,
+html body.adminkit.ff_editor_modern.fluent_theme_dark,
+html body.adminkit.ff_editor_modern.fluent_theme_dark #wpbody,
+html body.adminkit.ff_editor_modern.fluent_theme_dark #wpcontent {
+	background-color: var( --ak-bg );
+	font-family: var( --ak-font-body );
+}
+
+/* Under FluentHub (`ak-fluenthub`), `.fui-app-content` is `display: block`,
+   which collapses `.ff_screen_editor { flex: 1 1 0; min-height: 0 }` to 0px.
+   Restore the column flex chain on `.fui-app-content` so the editor canvas
+   and right sidebar fill the viewport height cleanly. */
+html body.adminkit.ff_editor_modern .fluent_uui .fui-app-content {
+	display: flex;
+	flex-direction: column;
+	height: 100vh;
+	min-height: 0;
+}
+
+html body.adminkit.ff_editor_modern #fluentform_modern_mount.ff_editor_topbar {
+	background-color: var( --ak-surface );
+	color: var( --ak-text );
+}
+html body.adminkit.ff_editor_modern #fluentform_modern_mount.ff_editor_topbar .ff-sticky-top,
+html body.adminkit.ff_editor_modern.fluent_theme_dark #fluentform_modern_mount.ff_editor_topbar .ff-sticky-top {
+	background-color: var( --ak-surface );
+	border-color: var( --ak-border );
+	color: var( --ak-text );
+}
+html body.adminkit.ff_editor_modern #fluentform_modern_mount.ff_editor_topbar :is(.bg-surface-soft, .dark\:bg-ink-sub\/20) {
+	background-color: var( --ak-elevated );
+}
+html body.adminkit.ff_editor_modern #fluentform_modern_mount.ff_editor_topbar :is(.text-ink-strong, .dark\:text-neutral-50, .dark\:text-white) {
+	color: var( --ak-heading );
+}
+html body.adminkit.ff_editor_modern #fluentform_modern_mount.ff_editor_topbar :is(.text-ink-sub, .dark\:text-ink-sub, .dark\:text-ink-soft) {
+	color: var( --ak-text-muted );
+}
+html body.adminkit.ff_editor_modern #fluentform_modern_mount.ff_editor_topbar :is(.hover\:bg-surface-weak, .dark\:hover\:bg-ink-sub\/15):hover {
+	background-color: var( --ak-hover-bg );
+	color: var( --ak-heading );
+}
+html body.adminkit.ff_editor_modern #fluentform_modern_mount.ff_editor_topbar :is(.border-stroke-soft, .dark\:border-dark-border) {
+	border-color: var( --ak-border );
+}
+
+html body.adminkit.ff_editor_modern #fluentform_modern_mount.ff_editor_topbar [data-test="form-topbar-back"] {
+	border-color: var( --ak-border );
+	color: var( --ak-heading );
+}
+html body.adminkit.ff_editor_modern #fluentform_modern_mount.ff_editor_topbar [data-test="form-topbar-back"]:hover {
+	background-color: var( --ak-hover-bg );
+}
+html body.adminkit.ff_editor_modern #fluentform_modern_mount.ff_editor_topbar .ff-form-switcher :is(.el-select__selected-item, .el-select__placeholder) {
+	color: var( --ak-heading );
+}
+
+/* Save button & primary actions in the editor topbar */
+html body.adminkit.ff_editor_modern .ff_editor_topbar_slot .ff-btn-submit,
+html body.adminkit.ff_editor_modern #fluentform_modern_mount.ff_editor_topbar button:is(.bg-surface-deep, .bg-\[\#222530\]) {
+	background-color: var( --ak-primary );
+	border-color: var( --ak-primary );
+	color: var( --ak-on-accent );
+	box-shadow: var( --ak-btn-primary-shadow );
+}
+html body.adminkit.ff_editor_modern .ff_editor_topbar_slot .ff-btn-submit:hover,
+html body.adminkit.ff_editor_modern #fluentform_modern_mount.ff_editor_topbar button:is(.bg-surface-deep, .bg-\[\#222530\]):hover {
+	background-color: var( --ak-primary-hover );
+	border-color: var( --ak-primary-hover );
+	color: var( --ak-on-accent-hover );
+}
+html body.adminkit.ff_editor_modern .ff_editor_topbar_slot .ff_save_kbd {
+	background-color: color-mix( in srgb, var( --ak-on-accent ) 16%, transparent );
+	color: var( --ak-on-accent );
+}
+
+/* Primary action buttons inside editor sidebar & dialogs */
+html body.adminkit.ff_editor_modern :is(#form-editor .form-editor--sidebar, .el-dialog__wrapper, .el-popover) .el-button--primary {
+	background-color: var( --ak-primary );
+	border-color: var( --ak-primary );
+	color: var( --ak-on-accent );
+}
+html body.adminkit.ff_editor_modern :is(#form-editor .form-editor--sidebar, .el-dialog__wrapper, .el-popover) .el-button--primary:hover {
+	background-color: var( --ak-primary-hover );
+	border-color: var( --ak-primary-hover );
+	color: var( --ak-on-accent-hover );
+}
+
+
+/* ============================================================
+   3. SIDEBAR, NOTICES, TOOLTIPS & DIALOGS
+   ============================================================ */
+
+html body.adminkit.ff_editor_modern .fluentform-admin-notice.notice-error {
+	background-color: var( --ak-error-subtle );
+	color: var( --ak-heading );
+}
+html body.adminkit.ff_editor_modern .fluentform-admin-notice.notice-error a {
+	color: var( --ak-primary-text );
+}
+
+html body.adminkit.ff_editor_modern :is(#form-editor .form-editor--sidebar, .el-dialog__wrapper) .el-alert--warning.is-light,
+html body.adminkit.ff_editor_modern :is(#form-editor .form-editor--sidebar, .el-dialog__wrapper) .ff_tips {
+	background-color: var( --ak-warning-subtle );
+	color: var( --ak-warning );
+}
+
+html body.adminkit.ff_editor_modern :is(.el-tooltip__popper, .ff-keyboard-shortcut-tooltip .ff-tooltip) {
+	background-color: var( --ak-elevated );
+	border: 1px solid var( --ak-border );
+	color: var( --ak-text );
+	box-shadow: var( --ak-shadow-elevated );
+}
+
+html body.adminkit.ff_editor_modern :is(#form-editor, .el-dialog__wrapper) .el-dialog {
+	background-color: var( --ak-elevated );
+	border: 1px solid var( --ak-border );
+	box-shadow: var( --ak-shadow-elevated );
+	color: var( --ak-text );
+}
+html body.adminkit.ff_editor_modern :is(#form-editor, .el-dialog__wrapper) .el-dialog__header {
+	border-bottom-color: var( --ak-border );
+}
+html body.adminkit.ff_editor_modern :is(#form-editor, .el-dialog__wrapper) .el-dialog__title {
+	color: var( --ak-heading );
+}
+html body.adminkit.ff_editor_modern :is(#form-editor, .el-dialog__wrapper) .el-dialog__footer {
+	border-top-color: var( --ak-border );
+}
+html body.adminkit.ff_editor_modern.fluent_theme_dark :is(#form-editor .form-editor--sidebar, .el-dialog__wrapper, .el-popover) .ff_conditions_warp .group-container {
+	background-color: var( --ak-surface-muted );
+	border-color: var( --ak-border );
+}
+
+/* Teleported Element Plus popovers/dialogs opened from the editor topbar */
+html body.adminkit.ff_editor_modern :is([id^="el-popper-container-"] .el-popper, .ff-dialog.el-dialog) {
+	background-color: var( --ak-elevated );
+	border-color: var( --ak-border );
+	color: var( --ak-text );
+	box-shadow: var( --ak-shadow-elevated );
+}
+html body.adminkit.ff_editor_modern .ff-dialog .el-dialog__title {
+	color: var( --ak-heading );
+}
+html body.adminkit.ff_editor_modern .ff-dialog .el-dialog__body {
+	color: var( --ak-text );
+}

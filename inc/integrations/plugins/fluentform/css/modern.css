@@ -1,0 +1,638 @@
+/* Fluent Forms 7.x modern admin (Vue 3 + Element Plus + Tailwind CSS) — AdminKit token bridge.
+ *
+ * Loaded ONLY on 7.0+ modern SPA screens alongside shared `element-plus.css`.
+ * Zero `!important` and zero raw hex colors: specificity on `html body.adminkit`
+ * cleanly overrides host `:root`, `#fluentform_modern_mount`, `.fluent_theme_dark`,
+ * and `[id^="el-popper-container-"]` rules in both Light and Dark modes.
+ *
+ * Note: FF7 intentionally keeps the Appearance live form preview canvas/iframe
+ * host-owned so users see their real form colors; this sheet never skins it.
+ */
+
+
+/* ============================================================
+   1. DESIGN TOKENS (--ff-* & --el-*)
+   ============================================================ */
+
+html body.adminkit #fluentform_modern_mount,
+html body.adminkit.fluent_theme_dark #fluentform_modern_mount,
+:root[data-adminkit-theme="dark"] body.adminkit #fluentform_modern_mount,
+html body.adminkit :is(#fluentform_modern_mount, [id^="el-popper-container-"], .ff-toast, .ff-dialog, .ff-popconfirm),
+html body.adminkit.fluent_theme_dark :is(#fluentform_modern_mount, [id^="el-popper-container-"], .ff-toast, .ff-dialog, .ff-popconfirm) {
+	/* FF7 semantic root tokens */
+	--ff-canvas: var( --ak-bg );
+	--ff-surface: var( --ak-surface );
+	--ff-text: var( --ak-heading );
+	--ff-shadow-modal: var( --ak-shadow-elevated );
+	--ff-modal-backdrop-bg: var( --ak-overlay );
+
+	/* Brand & neutral palette vars */
+	--ff-color-brand: var( --ak-primary );
+	--ff-color-brand-50: var( --ak-primary-subtle );
+	--ff-color-brand-100: var( --ak-primary-subtle );
+	--ff-color-brand-300: var( --ak-primary-text );
+	--ff-color-brand-500: var( --ak-primary );
+	--ff-color-brand-600: var( --ak-primary-hover );
+	--ff-color-neutral-0: var( --ak-surface );
+	--ff-color-neutral-50: var( --ak-surface-muted );
+	--ff-color-neutral-100: var( --ak-surface-muted );
+	--ff-color-neutral-200: var( --ak-border );
+	--ff-color-neutral-300: var( --ak-border-strong );
+	--ff-color-neutral-400: var( --ak-text-muted );
+	--ff-color-neutral-500: var( --ak-text-muted );
+	--ff-color-neutral-600: var( --ak-text-muted );
+	--ff-color-neutral-700: var( --ak-text );
+	--ff-color-neutral-800: var( --ak-surface );
+	--ff-color-neutral-900: var( --ak-heading );
+	--ff-color-dark-canvas: var( --ak-bg );
+	--ff-color-dark-surface: var( --ak-surface );
+	--ff-color-dark-raised: var( --ak-elevated );
+	--ff-color-dark-border: var( --ak-border );
+
+	/* Semantic colors */
+	--ff-color-success: var( --ak-success );
+	--ff-color-success-bg: var( --ak-success-subtle );
+	--ff-color-success-dark: var( --ak-success );
+	--ff-color-warning: var( --ak-warning );
+	--ff-color-warning-bg: var( --ak-warning-subtle );
+	--ff-color-warning-dark: var( --ak-warning );
+	--ff-color-danger: var( --ak-error );
+	--ff-color-danger-bg: var( --ak-error-subtle );
+	--ff-color-danger-dark: var( --ak-error );
+	--ff-color-info: var( --ak-info );
+	--ff-color-info-bg: var( --ak-info-subtle );
+
+	/* Re-assert Element Plus tokens past FF7's :root / .fluent_theme_dark overrides */
+	--el-color-primary: var( --ak-primary );
+	--el-color-success: var( --ak-success-solid );
+	--el-color-warning: var( --ak-warning-solid );
+	--el-color-danger: var( --ak-danger-solid );
+	--el-text-color-primary: var( --ak-heading );
+	--el-text-color-regular: var( --ak-text );
+	--el-text-color-secondary: var( --ak-text-muted );
+	--el-text-color-placeholder: var( --ak-text-subtle );
+	--el-border-color: var( --ak-border );
+	--el-border-color-light: var( --ak-border );
+	--el-border-color-lighter: var( --ak-border );
+	--el-fill-color-blank: var( --ak-input-bg );
+	--el-bg-color: var( --ak-surface );
+	--el-bg-color-overlay: var( --ak-elevated );
+	--el-border-radius-base: var( --ak-radius-s );
+	--el-font-family: var( --ak-font-body );
+}
+
+/* Override FF7's RGB space-separated tuples separately using color-mix / concrete RGB channel tokens where supported,
+   plus direct selector overrides below for full browser & accent compatibility. */
+html body.adminkit #fluentform_modern_mount {
+	font-family: var( --ak-font-body );
+	color: var( --ak-text );
+	background-color: var( --ak-bg );
+}
+
+
+/* ============================================================
+   2. SHELL, WP CONTENT FRAME & TOP NAVIGATION
+   ============================================================ */
+
+html body.adminkit.ff-modern-shell #wpcontent,
+html body.adminkit.ff-modern-shell.fluent_theme_dark #wpcontent,
+:root[data-adminkit-theme="dark"] body.adminkit.ff-modern-shell #wpcontent {
+	background-color: var( --ak-bg );
+}
+
+/* Top header bar & sticky FormTopbar */
+html body.adminkit #fluentform_modern_mount header.ff-sticky-top,
+html body.adminkit #fluentform_modern_mount .ff-sticky-top,
+html body.adminkit.fluent_theme_dark #fluentform_modern_mount header.ff-sticky-top,
+html body.adminkit.fluent_theme_dark #fluentform_modern_mount .ff-sticky-top {
+	background-color: var( --ak-surface );
+	border-color: var( --ak-border );
+	color: var( --ak-text );
+}
+
+/* White-label BrandMark SVG with dynamic --ak-wordmark from WP menu title */
+html body.adminkit #fluentform_modern_mount header a[aria-label="Fluent Forms"] svg {
+	display: none;
+}
+html body.adminkit #fluentform_modern_mount header a[aria-label="Fluent Forms"] {
+	display: inline-flex;
+	align-items: center;
+	text-decoration: none;
+	box-shadow: none;
+}
+html body.adminkit #fluentform_modern_mount header a[aria-label="Fluent Forms"]::after {
+	content: var( --ak-wordmark, "Fluent Forms" );
+	color: var( --ak-heading );
+	font-size: calc( 17px * var( --ak-type-scale, 1 ) );
+	font-weight: 700;
+	letter-spacing: -0.015em;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+/* Hide redundant in-app FfThemeToggle (structural selector: button[aria-haspopup="menu"] inside header right cluster, not the More nav or mobile menu) */
+html body.adminkit #fluentform_modern_mount header > div > div:last-child > div.relative:has(> button[aria-haspopup="menu"]) {
+	display: none;
+}
+
+/* Override FF7 dark:text-ink-sub / dark:bg-* on topbar and form settings rail */
+html body.adminkit #fluentform_modern_mount header nav a[data-ff-nav][aria-current="page"],
+html body.adminkit #fluentform_modern_mount header a[data-ff-nav-settings][aria-current="page"],
+html body.adminkit #fluentform_modern_mount header button[data-ff-nav-more][aria-current="page"],
+html body.adminkit #fluentform_modern_mount [data-ff-tab][aria-current="page"],
+html body.adminkit #fluentform_modern_mount [data-test="form-topbar-tabs"] a[aria-current="page"] {
+	background-color: var( --ak-elevated );
+	color: var( --ak-heading );
+}
+
+/* Nav links & active pill */
+html body.adminkit #fluentform_modern_mount header nav a[data-ff-nav],
+html body.adminkit #fluentform_modern_mount header a[data-ff-nav-settings],
+html body.adminkit #fluentform_modern_mount header button[data-ff-nav-more] {
+	color: var( --ak-text-muted );
+}
+html body.adminkit #fluentform_modern_mount header nav a[data-ff-nav]:hover,
+html body.adminkit #fluentform_modern_mount header a[data-ff-nav-settings]:hover,
+html body.adminkit #fluentform_modern_mount header button[data-ff-nav-more]:hover {
+	background-color: var( --ak-hover-bg );
+	color: var( --ak-heading );
+}
+html body.adminkit #fluentform_modern_mount header nav a[data-ff-nav][aria-current="page"],
+html body.adminkit #fluentform_modern_mount header a[data-ff-nav-settings][aria-current="page"],
+html body.adminkit #fluentform_modern_mount header button[data-ff-nav-more][aria-current="page"] {
+	background-color: var( --ak-elevated );
+	color: var( --ak-heading );
+}
+
+/* Mobile topbar drawer & left sidebar rail */
+html body.adminkit #fluentform_modern_mount .ff-topbar-drawer,
+html body.adminkit #fluentform_modern_mount .ff-rail {
+	background-color: var( --ak-surface );
+	border-color: var( --ak-border );
+}
+html body.adminkit #fluentform_modern_mount .ff-rail-scrim {
+	background-color: var( --ak-overlay );
+}
+
+/* FormTopbar back link, switcher & beta/pro badges */
+html body.adminkit #fluentform_modern_mount [data-test="form-topbar-back"] {
+	border-color: var( --ak-border );
+	color: var( --ak-heading );
+}
+html body.adminkit #fluentform_modern_mount [data-test="form-topbar-back"]:hover {
+	background-color: var( --ak-hover-bg );
+}
+html body.adminkit #fluentform_modern_mount .ff-form-switcher .el-select__wrapper {
+	background-color: transparent;
+}
+html body.adminkit #fluentform_modern_mount .ff-form-switcher .el-select__wrapper.is-hovering:not(.is-focused) {
+	background-color: var( --ak-hover-bg );
+}
+html body.adminkit #fluentform_modern_mount .ff-form-switcher .el-select__wrapper.is-focused {
+	box-shadow: 0 0 0 1px var( --ak-focus ) inset;
+}
+html body.adminkit #fluentform_modern_mount .ff-form-switcher :is(.el-select__selected-item, .el-select__placeholder) {
+	color: var( --ak-heading );
+}
+
+/* Unsaved save bar */
+html body.adminkit #fluentform_modern_mount .ff-save-bar,
+html body.adminkit.fluent_theme_dark #fluentform_modern_mount .ff-save-bar {
+	background-color: var( --ak-elevated );
+	border-bottom-color: var( --ak-border );
+	box-shadow: var( --ak-shadow-elevated );
+}
+html body.adminkit #fluentform_modern_mount .ff-save-bar__title,
+html body.adminkit.fluent_theme_dark #fluentform_modern_mount .ff-save-bar__title {
+	color: var( --ak-heading );
+}
+html body.adminkit #fluentform_modern_mount .ff-save-bar__title svg {
+	color: var( --ak-warning );
+}
+
+
+/* ============================================================
+   3. TAILWIND SURFACE, BORDER & INK UTILITIES
+   ============================================================ */
+
+/* Canvas / page background */
+html body.adminkit #fluentform_modern_mount :is(.bg-surface-fluent, .dark\:bg-dark-canvas) {
+	background-color: var( --ak-bg );
+}
+
+/* Card / panel surfaces */
+html body.adminkit #fluentform_modern_mount :is(.bg-surface, .bg-white, .bg-neutral-0, .dark\:bg-dark-surface, .dark\:bg-\[\#1b1f2a\]) {
+	background-color: var( --ak-surface );
+}
+html body.adminkit #fluentform_modern_mount :is(.bg-surface\/70, .dark\:bg-dark-surface\/70) {
+	background-color: color-mix( in srgb, var( --ak-surface ) 75%, transparent );
+}
+
+/* Sunken / weak / soft surfaces */
+html body.adminkit #fluentform_modern_mount :is(
+	.bg-surface-weak,
+	.bg-surface-weak25,
+	.bg-surface-soft,
+	.bg-neutral-50,
+	.bg-\[\#f2f4f7\],
+	.bg-\[\#f2f5f8\],
+	.bg-\[\#f5f5f5\],
+	.bg-\[\#eceef2\],
+	.dark\:bg-dark-raised,
+	.dark\:bg-white\/5,
+	.dark\:bg-white\/10,
+	.dark\:bg-ink-sub\/10,
+	.dark\:bg-ink-sub\/15,
+	.dark\:bg-ink-sub\/20,
+	.dark\:bg-ink-sub\/25
+) {
+	background-color: var( --ak-surface-muted );
+}
+html body.adminkit #fluentform_modern_mount .bg-surface-soft\/50 {
+	background-color: color-mix( in srgb, var( --ak-surface-muted ) 60%, transparent );
+}
+html body.adminkit #fluentform_modern_mount :is(.hover\:bg-surface-weak, .hover\:bg-surface-weak25, .hover\:bg-stroke-soft, .dark\:hover\:bg-dark-raised, .dark\:hover\:bg-ink-sub\/10, .dark\:hover\:bg-ink-sub\/15, .dark\:hover\:bg-ink-sub\/20, .dark\:hover\:bg-ink-sub\/25, .dark\:hover\:bg-ink-sub\/30):hover {
+	background-color: var( --ak-hover-bg );
+}
+
+/* Borders & dividers */
+html body.adminkit #fluentform_modern_mount :is(
+	.border-stroke-soft,
+	.border-neutral-200,
+	.border-\[\#e1e4ea\],
+	.border-\[\#eaecf0\],
+	.dark\:border-dark-border,
+	.dark\:border-\[\#2c3140\],
+	.divide-stroke-soft > :not([hidden]) ~ :not([hidden]),
+	.dark\:divide-dark-border > :not([hidden]) ~ :not([hidden])
+) {
+	border-color: var( --ak-border );
+}
+html body.adminkit #fluentform_modern_mount :is(.border-stroke-sub, .border-ink-disabled) {
+	border-color: var( --ak-border-strong );
+}
+html body.adminkit #fluentform_modern_mount :is(.border-stroke-strong, .border-ink-strong, .dark\:border-white, .dark\:border-neutral-50) {
+	border-color: var( --ak-heading );
+}
+html body.adminkit #fluentform_modern_mount :is(.bg-stroke-soft, .dark\:bg-dark-border) {
+	background-color: var( --ak-border );
+}
+
+/* Typography inks */
+html body.adminkit #fluentform_modern_mount :is(h1, h2, h3, h4, h5, h6, .text-ink-strong, .text-neutral-900, .dark\:text-neutral-50, .dark\:text-white) {
+	color: var( --ak-heading );
+}
+html body.adminkit #fluentform_modern_mount :is(.text-ink-sub, .text-neutral-600, .text-surface-deep, .dark\:text-ink-sub, .dark\:text-\[\#cdd2dc\]) {
+	color: var( --ak-text );
+}
+html body.adminkit #fluentform_modern_mount :is(.text-ink-muted, .text-ink-soft, .dark\:text-ink-muted, .dark\:text-ink-soft, .dark\:text-neutral-400, .dark\:text-\[\#99a0ae\]) {
+	color: var( --ak-text-muted );
+}
+html body.adminkit #fluentform_modern_mount .text-ink-disabled {
+	color: var( --ak-text-disabled );
+}
+html body.adminkit #fluentform_modern_mount :is(.text-brand, .text-brand-600, .dark\:text-brand-300) {
+	color: var( --ak-primary-text );
+}
+html body.adminkit #fluentform_modern_mount .bg-brand {
+	background-color: var( --ak-primary );
+	color: var( --ak-on-accent );
+}
+
+
+/* ============================================================
+   4. BUTTONS & CONTROLS (FfButton, FfSegmented, FfToggle, Native Inputs)
+   ============================================================ */
+
+/* FfButton primary & dark variants (FF7 sets bg-surface-deep / dark:bg-white) */
+html body.adminkit #fluentform_modern_mount button:is(.bg-surface-deep, .bg-\[\#222530\]):not(.disabled):not(:disabled),
+html body.adminkit.fluent_theme_dark #fluentform_modern_mount button:is(.bg-surface-deep, .bg-\[\#222530\]):not(.disabled):not(:disabled) {
+	background-color: var( --ak-primary );
+	border-color: var( --ak-primary );
+	color: var( --ak-on-accent );
+	box-shadow: var( --ak-btn-primary-shadow );
+}
+html body.adminkit #fluentform_modern_mount button:is(.bg-surface-deep, .bg-\[\#222530\]):not(:disabled):hover,
+html body.adminkit.fluent_theme_dark #fluentform_modern_mount button:is(.bg-surface-deep, .bg-\[\#222530\]):not(:disabled):hover {
+	background-color: var( --ak-primary-hover );
+	border-color: var( --ak-primary-hover );
+	color: var( --ak-on-accent-hover );
+	box-shadow: var( --ak-btn-primary-shadow-hover );
+}
+html body.adminkit #fluentform_modern_mount button:is(.bg-surface-deep, .bg-\[\#222530\]):disabled,
+html body.adminkit.fluent_theme_dark #fluentform_modern_mount button:is(.bg-surface-deep, .bg-\[\#222530\]):disabled {
+	background-color: var( --ak-surface-muted );
+	border-color: var( --ak-border );
+	color: var( --ak-text-disabled );
+}
+
+/* FfButton secondary variant */
+html body.adminkit #fluentform_modern_mount button.border.bg-surface.text-ink-sub:not(:disabled) {
+	background-color: var( --ak-btn-bg );
+	border-color: var( --ak-btn-border );
+	color: var( --ak-btn-text );
+	box-shadow: var( --ak-btn-shadow );
+}
+html body.adminkit #fluentform_modern_mount button.border.bg-surface.text-ink-sub:not(:disabled):hover {
+	background-color: var( --ak-btn-hover-bg );
+	border-color: var( --ak-btn-hover-border );
+	color: var( --ak-heading );
+}
+
+/* FfButton danger variant */
+html body.adminkit #fluentform_modern_mount button.bg-state-error-base {
+	background-color: var( --ak-danger-solid );
+	border-color: var( --ak-danger-solid );
+	color: var( --ak-on-danger-solid );
+}
+
+/* FfButton primary/danger text spans keep contrast */
+html body.adminkit #fluentform_modern_mount button:is(.bg-surface-deep, .bg-\[\#222530\], .bg-state-error-base) :is(span, svg) {
+	color: inherit;
+}
+
+/* FfToggle switch (labeled: button[role="switch"] > span.track > span.knob; label-less: button[role="switch"] IS track > span.knob) */
+html body.adminkit #fluentform_modern_mount button[role="switch"][aria-checked="true"]:not(:has(> span + span)),
+html body.adminkit #fluentform_modern_mount button[role="switch"][aria-checked="true"]:has(> span + span) > span:first-child {
+	background-color: var( --ak-primary );
+}
+html body.adminkit #fluentform_modern_mount button[role="switch"][aria-checked="false"]:not(:has(> span + span)),
+html body.adminkit #fluentform_modern_mount button[role="switch"][aria-checked="false"]:has(> span + span) > span:first-child {
+	background-color: var( --ak-switch-track );
+}
+html body.adminkit #fluentform_modern_mount button[role="switch"][aria-checked="true"]:not(:has(> span + span)) > span:first-child,
+html body.adminkit #fluentform_modern_mount button[role="switch"][aria-checked="true"]:has(> span + span) > span:first-child > span:first-child {
+	background-color: var( --ak-on-accent );
+}
+html body.adminkit #fluentform_modern_mount button[role="switch"][aria-checked="false"]:not(:has(> span + span)) > span:first-child,
+html body.adminkit #fluentform_modern_mount button[role="switch"][aria-checked="false"]:has(> span + span) > span:first-child > span:first-child {
+	background-color: var( --ak-switch-knob );
+}
+
+/* FfSegmented active pill */
+html body.adminkit #fluentform_modern_mount [role="radiogroup"] [role="radio"][aria-checked="true"],
+html body.adminkit #fluentform_modern_mount [role="tablist"] [role="tab"][aria-selected="true"] {
+	background-color: var( --ak-surface );
+	color: var( --ak-heading );
+	box-shadow: var( --ak-btn-shadow );
+}
+
+/* Form controls (.ff-control / .ff-control--weak / selects / inputs) */
+html body.adminkit #fluentform_modern_mount .ff-control:focus-within,
+html body.adminkit #fluentform_modern_mount .ff-form-select .el-select__wrapper.is-focused,
+html body.adminkit #fluentform_modern_mount .ff-cl-type .el-select__wrapper.is-focused {
+	box-shadow: 0 0 0 1px var( --ak-focus ) inset;
+}
+html body.adminkit #fluentform_modern_mount .ff-filter-select .el-select__wrapper,
+html body.adminkit #fluentform_modern_mount .ff-form-select .el-select__wrapper,
+html body.adminkit #fluentform_modern_mount .ff-cl-type .el-select__wrapper {
+	background-color: var( --ak-input-bg );
+	box-shadow: 0 0 0 1px var( --ak-input-border ) inset;
+}
+html body.adminkit #fluentform_modern_mount :is(.ff-filter-select, .ff-form-select, .ff-cl-type) :is(.el-select__placeholder, .el-select__selected-item) {
+	color: var( --ak-text );
+}
+html body.adminkit #fluentform_modern_mount :is(.ff-filter-select, .ff-form-select, .ff-cl-type) .el-select__placeholder.is-transparent {
+	color: var( --ak-text-muted );
+}
+
+
+/* ============================================================
+   5. PANELS, CARDS, TABLES, BADGES, NOTICES & MODALS
+   ============================================================ */
+
+/* FfPanel / FfSettingsCard / outer card surfaces */
+html body.adminkit #fluentform_modern_mount .rounded-12.border.bg-surface,
+html body.adminkit #fluentform_modern_mount .rounded-8.border.bg-surface {
+	background-color: var( --ak-card-bg );
+	border-color: var( --ak-card-border );
+	box-shadow: var( --ak-card-shadow );
+}
+
+/* FfDataTable */
+html body.adminkit #fluentform_modern_mount table th,
+html body.adminkit #fluentform_modern_mount table thead {
+	background-color: var( --ak-table-header-bg );
+	border-color: var( --ak-border );
+	color: var( --ak-heading );
+}
+html body.adminkit #fluentform_modern_mount table td,
+html body.adminkit #fluentform_modern_mount table tr {
+	border-color: var( --ak-border );
+}
+html body.adminkit #fluentform_modern_mount table tbody tr:hover > td {
+	background-color: var( --ak-hover-bg );
+}
+
+/* Badges & notices */
+html body.adminkit #fluentform_modern_mount [data-ff-badge].bg-state-success-light,
+html body.adminkit #fluentform_modern_mount [data-ff-badge].dark\:bg-state-success-base\/15 {
+	background-color: var( --ak-success-subtle );
+	color: var( --ak-success );
+}
+html body.adminkit #fluentform_modern_mount [data-ff-badge].bg-state-warning-light,
+html body.adminkit #fluentform_modern_mount [data-ff-badge].dark\:bg-state-warning-base\/15,
+html body.adminkit #fluentform_modern_mount [data-ff-badge].bg-state-away-light {
+	background-color: var( --ak-warning-subtle );
+	color: var( --ak-warning );
+}
+html body.adminkit #fluentform_modern_mount [data-ff-badge].bg-state-error-light,
+html body.adminkit #fluentform_modern_mount [data-ff-badge].dark\:bg-state-error-base\/15 {
+	background-color: var( --ak-error-subtle );
+	color: var( --ak-error );
+}
+html body.adminkit #fluentform_modern_mount [data-ff-badge].bg-state-info-lighter,
+html body.adminkit #fluentform_modern_mount [data-ff-badge].dark\:bg-\[\#47c2ff\]\/15 {
+	background-color: var( --ak-info-subtle );
+	color: var( --ak-info );
+}
+html body.adminkit #fluentform_modern_mount [data-ff-badge].bg-surface-soft {
+	background-color: var( --ak-surface-muted );
+	color: var( --ak-text-muted );
+}
+
+/* WordPress / FF admin notices inside #fluentform_modern_mount */
+html body.adminkit #fluentform_modern_mount .ff-notice-slot > .fluentform-admin-notice {
+	background-color: var( --ak-surface );
+	box-shadow: inset 0 0 0 1px var( --ak-border );
+	color: var( --ak-text );
+}
+html body.adminkit #fluentform_modern_mount .ff-notice-slot > .fluentform-admin-notice.is-error {
+	background-color: var( --ak-error-subtle );
+	box-shadow: inset 3px 0 0 var( --ak-error ), inset 0 0 0 1px var( --ak-error-border );
+	color: var( --ak-heading );
+}
+html body.adminkit #fluentform_modern_mount .ff-notice-slot > .fluentform-admin-notice a:not(.text-button),
+html body.adminkit #fluentform_modern_mount .ff-notice-slot > .fluentform-admin-notice button:not(.text-button) {
+	color: var( --ak-primary-text );
+}
+
+/* Dialogs, Toasts, Popovers, Tooltips */
+html body.adminkit .ff-dialog.el-dialog,
+html body.adminkit .el-notification.ff-toast,
+html body.adminkit.fluent_theme_dark .ff-dialog.el-dialog,
+html body.adminkit.fluent_theme_dark .el-notification.ff-toast {
+	background-color: var( --ak-elevated );
+	border: 1px solid var( --ak-border );
+	box-shadow: var( --ak-shadow-elevated );
+	color: var( --ak-text );
+	font-family: var( --ak-font-body );
+}
+html body.adminkit .ff-dialog .el-dialog__title,
+html body.adminkit .el-notification.ff-toast .el-notification__title,
+html body.adminkit .ff-alert-pop__title {
+	color: var( --ak-heading );
+}
+html body.adminkit .ff-dialog .el-dialog__body,
+html body.adminkit .el-notification.ff-toast .el-notification__content,
+html body.adminkit .ff-alert-pop__body {
+	color: var( --ak-text );
+}
+html body.adminkit .ff-dialog .el-dialog__footer {
+	border-top-color: var( --ak-border );
+}
+html body.adminkit .ff-dialog .el-dialog__headerbtn .el-dialog__close,
+html body.adminkit .el-notification.ff-toast .el-notification__closeBtn {
+	color: var( --ak-text-muted );
+}
+html body.adminkit .ff-dialog :is(.el-select__wrapper, .el-input__wrapper) {
+	background-color: var( --ak-input-bg );
+}
+html body.adminkit .ff-alert-pop__btn--cancel {
+	background-color: var( --ak-btn-bg );
+	border-color: var( --ak-btn-border );
+	color: var( --ak-btn-text );
+}
+html body.adminkit .ff-alert-pop__btn--cancel:hover {
+	background-color: var( --ak-btn-hover-bg );
+}
+html body.adminkit .ff-alert-pop__btn--confirm {
+	background-color: var( --ak-danger-solid );
+	border-color: var( --ak-danger-solid );
+	color: var( --ak-on-danger-solid );
+}
+html body.adminkit .el-popper.ff-tooltip,
+html body.adminkit.fluent_theme_dark .el-popper.ff-tooltip {
+	background-color: var( --ak-elevated );
+	border: 1px solid var( --ak-border );
+	box-shadow: var( --ak-shadow-elevated );
+	color: var( --ak-text );
+}
+html body.adminkit .el-popper.ff-tooltip .el-popper__arrow::before,
+html body.adminkit.fluent_theme_dark .el-popper.ff-tooltip .el-popper__arrow::before {
+	background-color: var( --ak-elevated );
+	border: 1px solid var( --ak-border );
+}
+html body.adminkit .el-popper.ff-tooltip--rich .ff-tooltip__title {
+	color: var( --ak-heading );
+}
+html body.adminkit .el-popper.ff-tooltip--rich :is(.ff-tooltip__text, .ff-tooltip__icon) {
+	color: var( --ak-text-muted );
+}
+
+/* Option-sample chips */
+html body.adminkit #fluentform_modern_mount .ff-opt__title {
+	color: var( --ak-heading );
+}
+html body.adminkit #fluentform_modern_mount :is(.ff-opt__desc, .ff-opt__suffix) {
+	color: var( --ak-text-muted );
+}
+html body.adminkit #fluentform_modern_mount .ff-opt__sample {
+	background-color: var( --ak-surface-muted );
+	color: var( --ak-text );
+}
+
+/* WP Classic Editor (TinyMCE) wrapper inside modern settings/notifications */
+html body.adminkit #fluentform_modern_mount .ff-wp-editor :is(.wp-editor-wrap, .wp-editor-container, .mce-panel, .mce-statusbar) {
+	background-color: var( --ak-surface );
+	border-color: var( --ak-border );
+}
+html body.adminkit #fluentform_modern_mount .ff-wp-editor :is(div.mce-toolbar-grp, div.mce-toolbar-grp .mce-container-body, .quicktags-toolbar) {
+	background-color: var( --ak-elevated );
+	border-color: var( --ak-border );
+}
+html body.adminkit #fluentform_modern_mount .ff-wp-editor :is(.mce-edit-area, textarea.wp-editor-area) {
+	background-color: var( --ak-input-bg );
+	color: var( --ak-text );
+}
+html body.adminkit #fluentform_modern_mount .ff-wp-editor .mce-statusbar {
+	background-color: var( --ak-elevated );
+	border-top-color: var( --ak-border );
+}
+html body.adminkit #fluentform_modern_mount .ff-wp-editor .mce-toolbar :is(.mce-listbox, .mce-btn.mce-menubtn) {
+	background-color: var( --ak-input-bg );
+	border-color: var( --ak-input-border );
+	color: var( --ak-text );
+}
+html body.adminkit #fluentform_modern_mount .ff-wp-editor :is(.wp-switch-editor, .wp-media-buttons .button) {
+	background-color: var( --ak-surface-muted );
+	border-color: var( --ak-border );
+	color: var( --ak-text-muted );
+}
+html body.adminkit #fluentform_modern_mount .ff-wp-editor :is(.tmce-active .switch-tmce, .html-active .switch-html) {
+	background-color: var( --ak-surface );
+	color: var( --ak-heading );
+}
+
+/* Support Pro banner — replace dark navy gradient with neutral AdminKit card elevation */
+html body.adminkit #fluentform_modern_mount [data-test="support-upgrade"] {
+	background-image: none;
+	background-color: var( --ak-elevated );
+	border: 1px solid var( --ak-border );
+	box-shadow: var( --ak-card-shadow );
+}
+html body.adminkit #fluentform_modern_mount [data-test="support-upgrade"] h3 {
+	color: var( --ak-heading );
+}
+html body.adminkit #fluentform_modern_mount [data-test="support-upgrade"] p {
+	color: var( --ak-text-muted );
+}
+html body.adminkit #fluentform_modern_mount [data-test="support-upgrade"] a {
+	background-color: var( --ak-primary );
+	color: var( --ak-on-accent );
+}
+html body.adminkit #fluentform_modern_mount [data-test="support-upgrade"] a:hover {
+	background-color: var( --ak-primary-hover );
+	color: var( --ak-on-accent-hover );
+}
+
+/* Pro Appearance Panel (.ffs-*) — keep live form preview canvas untouched */
+html body.adminkit #fluentform_modern_mount .ffs-skeleton {
+	background-color: var( --ak-surface-muted );
+}
+html body.adminkit #fluentform_modern_mount .ffs-group {
+	border-bottom-color: var( --ak-border );
+}
+html body.adminkit #fluentform_modern_mount .ffs-group__head.is-open {
+	background-color: var( --ak-surface-muted );
+}
+html body.adminkit #fluentform_modern_mount .ffs-group__head :is(.ffs-group__title, .ffs-group__icon, .ffs-group__caret) {
+	color: var( --ak-text-muted );
+}
+html body.adminkit #fluentform_modern_mount .ffs-group__head.is-open .ffs-group__title {
+	color: var( --ak-heading );
+}
+html body.adminkit #fluentform_modern_mount :is(.ffs-label__text, .ffs-typo__label) {
+	color: var( --ak-heading );
+}
+html body.adminkit #fluentform_modern_mount .ffs-compact-select .el-select__wrapper {
+	background-color: var( --ak-input-bg );
+	box-shadow: 0 0 0 1px var( --ak-input-border ) inset;
+}
+html body.adminkit #fluentform_modern_mount :is(.ffs-around__box, .ffs-around__link) {
+	background-color: var( --ak-input-bg );
+	border-color: var( --ak-input-border );
+	color: var( --ak-text );
+}
+html body.adminkit .el-popper.ffs-border-type {
+	background-color: var( --ak-elevated );
+	border-color: var( --ak-border );
+	box-shadow: var( --ak-shadow-elevated );
+}
+
+/* Focus visibility */
+html body.adminkit :is(#fluentform_modern_mount, .el-popper, .el-overlay) a:focus-visible {
+	outline: 2px solid var( --ak-focus );
+	outline-offset: 2px;
+	box-shadow: none;
+}
