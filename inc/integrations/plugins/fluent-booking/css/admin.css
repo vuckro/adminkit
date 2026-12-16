@@ -1857,3 +1857,160 @@ body.adminkit.toplevel_page_fluent-booking .fcal_settings_content_wrap .fc-payme
 body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_create_calendar_wrap .fcal_create_calendar_body .fcal_create_calendar_form_body .el-form .el-form-item .fcal_team_members .fcal_team_member .fcal_card_actions .el-button:hover {
 	background-color: var( --ak-hover-bg );
 }
+
+
+/* ============================================================
+   15. BOOKING DETAILS LAYOUT & CARD SEPARATION (FLUENTBOOKING 2.7+)
+   Removes double/nested card chrome caused by wrapper + body overlap,
+   separates Hero/Invitee/Meeting/Notes/Activities/CRM into uniform cards,
+   aligns CRM stats onto a 3-column grid, and refines the sidebar toggle.
+   ============================================================ */
+
+/* Strip card chrome from outer layout wrappers and nested sub-bodies. */
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_schedule_details .fcal_schedule_event_infos:not(.fcal_schedule_event_infos_body):not(.fcal_schedule_details_skeleton),
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_schedule_details .fcal_booking_activities,
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_schedule_event_infos_body .fcal_schedule_event_infos_body,
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_dashboard .fcal_dashboard_report_sidebar .fcal_schedule_event_infos > .fcal_schedule_event_infos_body {
+	background-color: transparent;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+/* Harmonize horizontal & vertical rhythm across detail columns. */
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_showing_details,
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_schedule_details {
+	gap: var( --ak-space-l );
+}
+
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_section_body.hide_sidebar .fcal_showing_details.fcal_all_schediles {
+	gap: 0;
+}
+
+/* Center column flex stack & standalone Hero card. */
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_schedule_details_content > .fcal_schedule_event_infos:not(.fcal_schedule_details_skeleton) {
+	display: flex;
+	flex-direction: column;
+	gap: var( --ak-space-l );
+	margin-bottom: 0;
+}
+
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_schedule_details_content > .fcal_schedule_event_infos > .fcal_schedule_event_infos {
+	margin-bottom: 0;
+}
+
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_schedule_details_content > .fcal_schedule_event_infos > div:not([class]) {
+	display: flex;
+	flex-direction: column;
+	gap: var( --ak-space-l );
+}
+
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_schedule_details_content > .fcal_schedule_event_infos > div:not([class]):empty {
+	display: none;
+}
+
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_schedule_details_content .fcal_schedule_header_bar {
+	background-color: var( --ak-card-bg );
+	border: var( --ak-border-width ) solid var( --ak-card-border );
+	border-radius: var( --ak-card-radius );
+	box-shadow: var( --ak-card-shadow );
+	padding: 20px 24px;
+}
+
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_schedule_details_content .fcal_schedule_event_infos .fcal_schedule_header_bar + .fcal_schedule_event_infos_body,
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_schedule_details_content .fcal_schedule_event_infos .fcal_schedule_header_bar + .fcal_schedule_event_infos > .fcal_schedule_event_infos_body {
+	border-radius: var( --ak-card-radius );
+	padding-top: 20px;
+}
+
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_schedule_details_content .fcal_schedule_event_infos_body {
+	padding: 20px 24px 24px;
+}
+
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_schedule_details_content .fcal_schedule_event_infos_body .fcal_schedule_event_infos_body {
+	padding: 0;
+}
+
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_schedule_details_content .fcal_schedule_details_header h1 {
+	margin-bottom: var( --ak-space-l );
+	padding-bottom: var( --ak-space-m );
+}
+
+/* Right sidebar stack (Activities + CRM Profile). */
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_schedule_details > .fcal_booking_activities {
+	display: flex;
+	flex-direction: column;
+	gap: var( --ak-space-l );
+}
+
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_schedule_details > .fcal_booking_activities .fcal_schedule_event_infos {
+	margin-bottom: 0;
+}
+
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_schedule_details > .fcal_booking_activities .fcal_schedule_profile_box {
+	margin-top: 0;
+	overflow: hidden;
+}
+
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_schedule_details > .fcal_booking_activities .fcal_schedule_event_infos_body {
+	overflow: hidden;
+}
+
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_booking_activities .fcal_schedule_event_infos .fcal_schedule_event_infos_body .fcal_schedule_details_header h1,
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_schedule_profile_box .fcal_schedule_profile_header h1 {
+	padding: 16px 20px;
+}
+
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_schedule_profile_box .fcal_schedule_profile_body {
+	padding: 20px;
+}
+
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_schedule_profile_box .fcal_schedule_profile_body .fc_tag_lists .fc_stats {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	overflow: hidden;
+	border: var( --ak-border-width ) solid var( --ak-border );
+	border-radius: var( --ak-radius-s );
+	background-color: var( --ak-surface-muted );
+}
+
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_schedule_profile_box .fcal_schedule_profile_body .fc_tag_lists .fc_stats > span {
+	padding: 8px 6px;
+	font-size: var( --ak-text-xs );
+	line-height: 1.35;
+	text-align: center;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	border-inline-end: var( --ak-border-width ) solid var( --ak-border );
+}
+
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_schedule_profile_box .fcal_schedule_profile_body .fc_tag_lists .fc_stats > span:last-child {
+	border-inline-end: 0;
+}
+
+/* Sidebar collapse toggle button aligned cleanly outside the detail column. */
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_showing_details.fcal_all_schediles .fcal_hide_schedule_sidebar {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 32px;
+	padding: 0;
+	inset-inline-start: -24px;
+	top: 16px;
+	z-index: 10;
+	background-color: var( --ak-card-bg );
+	color: var( --ak-text-muted );
+	border: var( --ak-border-width ) solid var( --ak-card-border );
+	border-inline-end: 0;
+	border-radius: var( --ak-radius-s ) 0 0 var( --ak-radius-s );
+	box-shadow: var( --ak-shadow-subtle );
+	transition: background-color var( --ak-duration-fast ) var( --ak-ease-standard ),
+		color var( --ak-duration-fast ) var( --ak-ease-standard );
+}
+
+body.adminkit.toplevel_page_fluent-booking #fluent-booking-app .fcal_showing_details.fcal_all_schediles .fcal_hide_schedule_sidebar:is(:hover, :focus-visible) {
+	background-color: var( --ak-hover-bg );
+	color: var( --ak-heading );
+}
