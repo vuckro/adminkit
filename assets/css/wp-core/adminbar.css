@@ -31,7 +31,8 @@
 	background-color: var(--ak-hover-bg, var(--ak-elevated));
 }
 
-/* Default icons (Dashicons + WP svgs) */
+/* Default icons (Dashicons + WP 7.2 inline SVGs inside .ab-icon.svg-icon) */
+#wpadminbar .ab-icon,
 #wpadminbar .ab-icon::before,
 #wpadminbar .ab-item::before,
 #wpadminbar .ab-item::after {
@@ -48,6 +49,14 @@
    (AdminKit enqueues at priority 9999, after WP). The icon ::before
    only gets a color change — painting bg there too would stack two
    layers and leave a visible square behind the glyph. */
+/* WP 7.2 paints #2c3338 on the parent <li> while rounding the child <a>
+   (border-radius: 5px), leaving four dark corner triangles behind our light
+   hover pill. Keep the <li> transparent and let > .ab-item own the fill. */
+#wpadminbar:not(.mobile) .ab-top-menu > li:hover,
+#wpadminbar .ab-top-menu > li.hover {
+	background: transparent;
+}
+
 #wpadminbar:not(.mobile) .ab-top-menu > li:hover > .ab-item,
 #wpadminbar:not(.mobile) .ab-top-menu > li.hover > .ab-item,
 #wpadminbar:not(.mobile) .ab-top-menu > li > .ab-item:focus,
@@ -61,6 +70,10 @@
 #wpadminbar:not(.mobile) .ab-top-menu > li.hover > .ab-item > .ab-label,
 #wpadminbar:not(.mobile) .ab-top-menu > li > .ab-item:focus > .ab-label,
 #wpadminbar:not(.mobile) .ab-top-menu > li > .ab-item:hover > .ab-label,
+#wpadminbar:not(.mobile) .ab-top-menu > li:hover .ab-icon,
+#wpadminbar:not(.mobile) .ab-top-menu > li.hover .ab-icon,
+#wpadminbar:not(.mobile) .ab-top-menu > li > .ab-item:hover .ab-icon,
+#wpadminbar:not(.mobile) .ab-top-menu > li > .ab-item:focus .ab-icon,
 #wpadminbar:not(.mobile) .ab-top-menu > li:hover .ab-icon::before,
 #wpadminbar:not(.mobile) .ab-top-menu > li > .ab-item:focus .ab-icon::before {
 	color: var(--ak-heading) !important;

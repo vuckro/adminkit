@@ -121,6 +121,12 @@ body.adminkit.toplevel_page_fluentcrm-admin #fluentcrm_app {
 		margin-left: 0;
 		margin-right: 0;
 	}
+	/* Inside FluentHub (.fluent_uui), .fluentcrm-app has 15px horizontal padding;
+	   restore the sub-nav full-bleed so no dark vertical strip peeks on the left/right. */
+	body.adminkit.toplevel_page_fluentcrm-admin .fluent_uui .fcrm_page_header_top_nav_wrapper {
+		margin-left: -15px;
+		margin-right: -15px;
+	}
 	/* The topbar is z-2000 — it paints OVER AdminKit's z-101 corner overlay, so it
 	   carries the panel frame itself (left + top border + 18px top-left radius),
 	   exactly like FluentCart's fixed top bar. */
@@ -157,6 +163,9 @@ body.adminkit.toplevel_page_fluentcrm-admin .fcrm_company_contacts_wrap .fcrm_ri
    panel's left edge — add the same left gutter so it lines up with the rest. */
 body.adminkit.toplevel_page_fluentcrm-admin .fcrm_profile_wrapper {
 	padding-left: calc(20px * var(--ak-space-scale, 1));
+}
+body.adminkit.toplevel_page_fluentcrm-admin .fluent_uui .fcrm_profile_wrapper {
+	padding-left: 0;
 }
 
 /* "Additional Information" sidebar card — its empty-state box ships a hard light
@@ -461,7 +470,8 @@ body.adminkit.toplevel_page_fluentcrm-admin :is(.fcrm_table_wrapper, table.fc_ho
 	border-radius: var(--ak-table-radius);
 	box-shadow: var(--ak-table-shadow);
 }
-body.adminkit.toplevel_page_fluentcrm-admin :is(.fcrm_base_card, .fcrm_report_card, .fc_sidebar_card, .fcrm_content_card, .fcrm-widget-section) :is(.fcrm_table_wrapper, table.fc_horizontal_table, .el-card, .fcrm_empty_state, .fcrm_sms_campaign_view--progress-card) {
+body.adminkit.toplevel_page_fluentcrm-admin :is(.fcrm_base_card, .fcrm_report_card, .fc_sidebar_card, .fcrm_content_card, .fcrm-widget-section, .fcrm_table_wrapper, .fcrm_profile_body) :is(.fcrm_table_wrapper, table.fc_horizontal_table, .el-card, .fcrm_empty_state, .fcrm_sms_campaign_view--progress-card) {
+	background-color: transparent;
 	border: 0;
 	border-radius: 0;
 	box-shadow: none;
@@ -510,4 +520,70 @@ body.adminkit.toplevel_page_fluentcrm-admin .fcrm_settings_sidebar .fcrm-admin-t
 	inset-inline-start: 0;
 	background: var(--ak-primary);
 	border-radius: 0 4px 4px 0;
+}
+
+/* Dashboard review card dismiss icon: keep ghost icon button borderless & shadowless. */
+html body.adminkit.toplevel_page_fluentcrm-admin .fcrm_review_card .el-button.close_card {
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	border-radius: var(--ak-radius-s);
+	color: var(--ak-text-muted);
+	width: 28px;
+	height: 28px;
+	padding: var(--ak-space-xs);
+}
+html body.adminkit.toplevel_page_fluentcrm-admin .fcrm_review_card .el-button.close_card:hover {
+	background: var(--ak-hover-bg);
+	color: var(--ak-heading);
+}
+
+/* Contact profile: frame the outer header & body cards cleanly, then flatten the
+   nested Basic / Address / Custom Profile inner boxes so inputs read clearly
+   without boxes-inside-boxes or double borders. */
+html body.adminkit.toplevel_page_fluentcrm-admin .fcrm_profile_wrapper .fcrm_profile_container .fcrm_profile_main_content :is(.fcrm_profile_header, .fcrm_profile_body) {
+	background-color: var(--ak-card-bg);
+	border: var(--ak-border-width) solid var(--ak-card-border);
+	border-radius: var(--ak-card-radius);
+	box-shadow: var(--ak-card-shadow);
+}
+html body.adminkit.toplevel_page_fluentcrm-admin .fcrm_profile_overview .el-form :is(.fcrm_profile_overview_basic_info, .fcrm_profile_overview_address_info) {
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	padding: var(--ak-space-xs) 0 0;
+	margin-bottom: var(--ak-space-m);
+}
+html body.adminkit.toplevel_page_fluentcrm-admin .fcrm_profile_overview :is(.fcrm_custom_fields, .fluentcrm_custom_fields) {
+	background: transparent;
+	border: 0;
+	border-top: var(--ak-border-width) solid var(--ak-border);
+	border-radius: 0;
+	padding: var(--ak-space-l) 0 var(--ak-space-xs);
+	margin-top: var(--ak-space-s);
+}
+
+/* Contact profile right sidebar: treat the docked panel as the single surface and
+   flatten nested .fc_sidebar_card items into clean hairline-separated sections. */
+html body.adminkit.toplevel_page_fluentcrm-admin .fcrm_profile_wrapper .fcrm_profile_container .fcrm_profile_sidebar {
+	background-color: var(--ak-surface);
+	border-left: var(--ak-border-width) solid var(--ak-border);
+}
+html body.adminkit.toplevel_page_fluentcrm-admin .fluent_uui .fcrm_profile_wrapper .fcrm_profile_container .fcrm_profile_sidebar {
+	margin: 0 -15px 0 0;
+}
+html body.adminkit.toplevel_page_fluentcrm-admin .fcrm_profile_wrapper .fcrm_profile_container .fcrm_profile_sidebar .fc_sidebar_card {
+	background-color: transparent;
+	border: 0;
+	border-bottom: var(--ak-border-width) solid var(--ak-border);
+	border-radius: 0;
+	box-shadow: none;
+}
+html body.adminkit.toplevel_page_fluentcrm-admin .fcrm_profile_wrapper .fcrm_profile_container .fcrm_profile_sidebar .fc_sidebar_card:last-child {
+	border-bottom: 0;
+}
+html body.adminkit.toplevel_page_fluentcrm-admin .fcrm_profile_wrapper .fcrm_profile_container .fcrm_profile_sidebar_header .el-button {
+	border: 0;
+	background: transparent;
+	box-shadow: none;
 }

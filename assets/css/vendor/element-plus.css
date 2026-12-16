@@ -133,7 +133,7 @@ html body.adminkit :is(.dark, .fluent_theme_dark, .fcrm-dark, .fluent_boards_the
 }
 
 /* Primary, solid semantic & secondary buttons follow AdminKit contrast pairs + directional bevels */
-body.adminkit .el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.is-text):not(.is-link):not(.is-disabled) {
+body.adminkit .el-button:where(:not(.el-button--primary, .el-button--success, .el-button--warning, .el-button--danger, .is-text, .is-link, .is-disabled)) {
 	box-shadow: var( --ak-btn-shadow );
 }
 body.adminkit .el-button--primary:not(.is-plain):not(.is-text):not(.is-link) {
