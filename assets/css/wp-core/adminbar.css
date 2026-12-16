@@ -21,7 +21,7 @@
 #wpadminbar .ab-item,
 #wpadminbar a.ab-item,
 #wpadminbar > #wp-toolbar span.ab-label {
-	color: var(--ak-text) !important;
+	color: var(--ak-text-muted) !important;
 }
 
 /* Polylang (free + Pro) marks an active language filter with the admin
@@ -53,13 +53,17 @@
 #wpadminbar:not(.mobile) .ab-top-menu > li > .ab-item:focus,
 #wpadminbar:not(.mobile) .ab-top-menu > li > .ab-item:hover,
 #wpadminbar.nojq .quicklinks .ab-top-menu > li > .ab-item:focus {
-	color: var(--ak-heading);
+	color: var(--ak-heading) !important;
 	background: var(--ak-hover-bg, var(--ak-elevated));
 }
 
+#wpadminbar:not(.mobile) .ab-top-menu > li:hover > .ab-item > .ab-label,
+#wpadminbar:not(.mobile) .ab-top-menu > li.hover > .ab-item > .ab-label,
+#wpadminbar:not(.mobile) .ab-top-menu > li > .ab-item:focus > .ab-label,
+#wpadminbar:not(.mobile) .ab-top-menu > li > .ab-item:hover > .ab-label,
 #wpadminbar:not(.mobile) .ab-top-menu > li:hover .ab-icon::before,
 #wpadminbar:not(.mobile) .ab-top-menu > li > .ab-item:focus .ab-icon::before {
-	color: var(--ak-heading);
+	color: var(--ak-heading) !important;
 }
 
 /* Submenu dropdowns — a detached, modern card (desktop). WP wraps each submenu

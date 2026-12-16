@@ -615,6 +615,7 @@ body.adminkit #activity-widget #the-comment-list .comment-item:first-child,
 body.adminkit #future-posts li,
 body.adminkit #published-posts li,
 body.adminkit.js #dashboard_quick_press .drafts,
+body.adminkit.js #dashboard_quick_press .no-drafts,
 body.adminkit #dashboard_activity .subsubsub,
 body.adminkit #dashboard_right_now .sub {
 	border-color: var(--ak-border);
@@ -667,6 +668,85 @@ body.adminkit #dashboard-widgets h3,
 body.adminkit #dashboard-widgets h4,
 body.adminkit #dashboard_quick_press .drafts h2 {
 	color: var(--ak-heading);
+}
+
+/* Quick Draft empty copy & draft timestamps. */
+body.adminkit #dashboard_quick_press .no-drafts p,
+body.adminkit #dashboard_quick_press .drafts li time {
+	color: var(--ak-text-muted);
+}
+
+/* At a Glance (Right Now) icons: override WP 7.2 `#646970` on ::before and inline SVG. */
+body.adminkit #dashboard_right_now li a::before,
+body.adminkit #dashboard_right_now li span::before,
+body.adminkit #dashboard_right_now li a > svg,
+body.adminkit #dashboard_right_now li > span > svg {
+	color: var(--ak-icon);
+}
+
+body.adminkit #dashboard_right_now .warning a > svg,
+body.adminkit #dashboard_right_now .search-engines-info svg {
+	color: var(--ak-error);
+}
+
+/* Activity widget: flush inner horizontal alignment, wrapping `.subsubsub`, readable meta & unapproved comments. */
+body.adminkit #dashboard_activity .inside {
+	padding-block: 0;
+	padding-inline: var(--ak-space-l);
+}
+
+body.adminkit #dashboard_activity .activity-block {
+	margin-inline: calc(-1 * var(--ak-space-l));
+	padding-inline: var(--ak-space-l);
+}
+
+body.adminkit #latest-comments #the-comment-list {
+	margin-inline: calc(-1 * var(--ak-space-l));
+}
+
+body.adminkit #dashboard_activity .subsubsub {
+	display: flex;
+	flex-wrap: wrap;
+	row-gap: var(--ak-space-xs);
+	column-gap: var(--ak-space-xs);
+	margin-inline: calc(-1 * var(--ak-space-l));
+	padding-block: var(--ak-space-s);
+	padding-inline: var(--ak-space-l);
+	overflow-x: visible;
+}
+
+body.adminkit #dashboard_activity .subsubsub a .count,
+body.adminkit #dashboard_activity .subsubsub a.current .count,
+body.adminkit #dashboard_activity .no-activity p,
+body.adminkit #latest-comments #the-comment-list .comment-meta {
+	color: var(--ak-text-muted);
+}
+
+body.adminkit #dashboard_activity .comment-meta .approve {
+	color: var(--ak-warning);
+}
+
+body.adminkit #activity-widget #the-comment-list .unapproved {
+	background-color: var(--ak-warning-subtle);
+}
+
+body.adminkit #activity-widget #the-comment-list .unapproved::before {
+	background-color: var(--ak-warning);
+}
+
+/* Empty dashboard dropzones ("Drag boxes here"). */
+body.adminkit #dashboard-widgets .postbox-container .empty-container {
+	outline-color: var(--ak-border);
+	border-radius: var(--ak-card-radius);
+}
+
+body.adminkit.is-dragging-metaboxes #dashboard-widgets .postbox-container .empty-container {
+	background: var(--ak-surface-muted);
+	outline-color: var(--ak-border-strong);
+}
+
+body.adminkit #dashboard-widgets .postbox-container .empty-container::after {
+	color: var(--ak-text-subtle);
 }
 
 /* Shared alert appearance lives in wp-components/feedback.css. */
