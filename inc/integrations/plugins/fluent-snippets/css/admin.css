@@ -195,11 +195,33 @@ body.adminkit.toplevel_page_fluent-snippets .fsnip_highlight {
 /* The editor wrapper + the .cm-editor frame → surface bg + token border, so the
    editor sits on a themed panel that flips with the mode. The CodeMirror gutter +
    syntax tokens keep their own (JS-driven) theme inside this frame. */
-body.adminkit.toplevel_page_fluent-snippets .fsnip_code,
-body.adminkit.toplevel_page_fluent-snippets .fsnip_code .cm-editor,
-body.adminkit.toplevel_page_fluent-snippets .code_editor_wrap .cm-editor {
+html body.adminkit.toplevel_page_fluent-snippets .fsnip_code,
+html body.adminkit.toplevel_page_fluent-snippets .fsnip_code .cm-editor,
+html body.adminkit.toplevel_page_fluent-snippets .code_editor_wrap .cm-editor {
 	background-color: var( --ak-surface );
 	border-color: var( --ak-border );
+}
+html body.adminkit.toplevel_page_fluent-snippets .fsnip_code .cm-editor::before,
+html body.adminkit.toplevel_page_fluent-snippets .code_editor_wrap .cm-editor::before {
+	background-color: var( --ak-surface-muted );
+	color: var( --ak-text-muted );
+}
+html body.adminkit.toplevel_page_fluent-snippets .fsnip_code .cm-editor .cm-gutters,
+html body.adminkit.toplevel_page_fluent-snippets .fsnip_code .cm-editor .cm-gutter.cm-lineNumbers,
+html body.adminkit.toplevel_page_fluent-snippets .code_editor_wrap .cm-editor .cm-gutters,
+html body.adminkit.toplevel_page_fluent-snippets .code_editor_wrap .cm-editor .cm-gutter.cm-lineNumbers {
+	background-color: var( --ak-surface-muted );
+	color: var( --ak-text-muted );
+	border-inline-end: 1px solid var( --ak-border );
+}
+html body.adminkit.toplevel_page_fluent-snippets .fsnip_code .cm-editor .cm-activeLine,
+html body.adminkit.toplevel_page_fluent-snippets .code_editor_wrap .cm-editor .cm-activeLine {
+	background-color: color-mix( in srgb, var( --ak-hover-bg ) 65%, transparent );
+}
+html body.adminkit.toplevel_page_fluent-snippets .fsnip_code .cm-editor .cm-activeLineGutter,
+html body.adminkit.toplevel_page_fluent-snippets .code_editor_wrap .cm-editor .cm-activeLineGutter {
+	background-color: var( --ak-hover-bg );
+	color: var( --ak-heading );
 }
 
 /* The per-language label bars `.fsnip_code_*` render via the .cm-editor :after
@@ -401,6 +423,16 @@ html.fluent_theme_dark body.adminkit.toplevel_page_fluent-snippets .el-button--p
  --el-button-active-border-color:var(--ak-primary-hover);
  --el-button-active-text-color:var(--ak-on-accent-hover);
 }
+html body.adminkit.toplevel_page_fluent-snippets :is(a, button).el-button--primary:not(.is-plain, .is-text, .is-link),
+html.fluent_theme_dark body.adminkit.toplevel_page_fluent-snippets :is(a, button).el-button--primary:not(.is-plain, .is-text, .is-link) {
+	color: var( --ak-on-accent );
+	text-decoration: none;
+}
+html body.adminkit.toplevel_page_fluent-snippets :is(a, button).el-button--primary:not(.is-plain, .is-text, .is-link):is(:hover, :focus-visible),
+html.fluent_theme_dark body.adminkit.toplevel_page_fluent-snippets :is(a, button).el-button--primary:not(.is-plain, .is-text, .is-link):is(:hover, :focus-visible) {
+	color: var( --ak-on-accent-hover );
+	text-decoration: none;
+}
 
 /* Shared surface roles: outer contour/contact shadow; inner rows stay flat. */
 body.adminkit.toplevel_page_fluent-snippets :is(.box, .fc_rich_container .fc_rich_filter, .el-card) {
@@ -418,4 +450,17 @@ body.adminkit.toplevel_page_fluent-snippets .fsnip_error_panel pre {
 	background: var(--ak-surface-muted);
 	border: 1px solid var(--ak-border);
 	color: var(--ak-heading);
+}
+
+html body.adminkit.toplevel_page_fluent-snippets .el-input-number .el-input-number__decrease,
+html body.adminkit.toplevel_page_fluent-snippets .el-input-number .el-input-number__increase {
+	background-color: var( --ak-elevated );
+	color: var( --ak-text-muted );
+	border-color: var( --ak-border );
+}
+
+html body.adminkit.toplevel_page_fluent-snippets .el-input-number .el-input-number__decrease:hover,
+html body.adminkit.toplevel_page_fluent-snippets .el-input-number .el-input-number__increase:hover {
+	background-color: var( --ak-hover-bg );
+	color: var( --ak-heading );
 }

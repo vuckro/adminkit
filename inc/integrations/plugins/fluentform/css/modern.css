@@ -79,6 +79,15 @@ html body.adminkit.fluent_theme_dark :is(#fluentform_modern_mount, [id^="el-popp
 	--el-bg-color-overlay: var( --ak-elevated );
 	--el-border-radius-base: var( --ak-radius-s );
 	--el-font-family: var( --ak-font-body );
+	--el-skeleton-color: var( --ak-surface-muted );
+	--el-skeleton-to-color: var( --ak-hover-bg );
+}
+
+/* Override FF7's bluish dark skeleton palette (`#1c2732` / `#283643`). */
+html body.adminkit #fluentform_modern_mount .el-skeleton,
+html body.adminkit.fluent_theme_dark #fluentform_modern_mount .el-skeleton {
+	--el-skeleton-color: var( --ak-surface-muted );
+	--el-skeleton-to-color: var( --ak-hover-bg );
 }
 
 /* Override FF7's RGB space-separated tuples separately using color-mix / concrete RGB channel tokens where supported,
@@ -383,17 +392,46 @@ html body.adminkit #fluentform_modern_mount .ff-form-select .el-select__wrapper.
 html body.adminkit #fluentform_modern_mount .ff-cl-type .el-select__wrapper.is-focused {
 	box-shadow: 0 0 0 1px var( --ak-focus ) inset;
 }
-html body.adminkit #fluentform_modern_mount .ff-filter-select .el-select__wrapper,
-html body.adminkit #fluentform_modern_mount .ff-form-select .el-select__wrapper,
-html body.adminkit #fluentform_modern_mount .ff-cl-type .el-select__wrapper {
+html body.adminkit #fluentform_modern_mount :is(.ff-filter-select, .ff-form-select, .ff-cl-type, .ff-report-select, .ff-status-select) .el-select__wrapper,
+html body.adminkit.fluent_theme_dark #fluentform_modern_mount :is(.ff-filter-select, .ff-form-select, .ff-cl-type, .ff-report-select, .ff-status-select) .el-select__wrapper,
+html body.adminkit #fluentform_modern_mount :is(.ff-date-range, .ff-report-range).el-date-editor,
+html body.adminkit.fluent_theme_dark #fluentform_modern_mount :is(.ff-date-range, .ff-report-range).el-date-editor {
 	background-color: var( --ak-input-bg );
 	box-shadow: 0 0 0 1px var( --ak-input-border ) inset;
-}
-html body.adminkit #fluentform_modern_mount :is(.ff-filter-select, .ff-form-select, .ff-cl-type) :is(.el-select__placeholder, .el-select__selected-item) {
 	color: var( --ak-text );
 }
-html body.adminkit #fluentform_modern_mount :is(.ff-filter-select, .ff-form-select, .ff-cl-type) .el-select__placeholder.is-transparent {
+html body.adminkit #fluentform_modern_mount :is(.ff-date-range, .ff-report-range).el-date-editor :is(.el-range-input, .el-range-separator, .el-range__icon),
+html body.adminkit #fluentform_modern_mount :is(.ff-filter-select, .ff-form-select, .ff-cl-type, .ff-report-select, .ff-status-select) :is(.el-select__placeholder, .el-select__selected-item) {
+	color: var( --ak-text );
+}
+html body.adminkit #fluentform_modern_mount :is(.ff-filter-select, .ff-form-select, .ff-cl-type, .ff-report-select, .ff-status-select) .el-select__placeholder.is-transparent {
 	color: var( --ak-text-muted );
+}
+html body.adminkit #fluentform_modern_mount .el-select__selection .el-tag,
+html body.adminkit.fluent_theme_dark #fluentform_modern_mount .el-select__selection .el-tag {
+	background-color: var( --ak-surface-muted );
+	border-color: var( --ak-border );
+	color: var( --ak-heading );
+}
+html body.adminkit.fluent_theme_dark :is(.ff-dropdown.el-popper, .el-select__popper.el-popper, .el-picker__popper.el-popper, .el-select-dropdown, .el-picker-panel, .el-picker-panel__sidebar, .el-date-range-picker, .el-popper.is-light, .mce-floatpanel.mce-menu) {
+	background-color: var( --ak-elevated );
+	border-color: var( --ak-border );
+	color: var( --ak-text );
+}
+html body.adminkit.fluent_theme_dark .el-picker-panel__sidebar {
+	border-inline-end-color: var( --ak-border );
+}
+html body.adminkit.fluent_theme_dark :is(.ff-dropdown .el-select-dropdown__item:is(.is-hovering, .is-selected), .ff-report-range-popper .el-picker-panel__shortcut:hover) {
+	background-color: var( --ak-hover-bg );
+	color: var( --ak-heading );
+}
+html body.adminkit.fluent_theme_dark .el-date-range-picker__editors-wrap .el-input__wrapper,
+html body.adminkit.fluent_theme_dark .ff-shortcode-popper .ffsc__search input {
+	background-color: var( --ak-input-bg );
+	color: var( --ak-text );
+}
+html body.adminkit.fluent_theme_dark .mce-menu .mce-menu-item-sep {
+	background-color: var( --ak-border );
 }
 
 
@@ -422,6 +460,9 @@ html body.adminkit #fluentform_modern_mount table tr {
 }
 html body.adminkit #fluentform_modern_mount table tbody tr:hover > td {
 	background-color: var( --ak-hover-bg );
+}
+html body.adminkit #fluentform_modern_mount table tbody :is(a, button).hover\:underline:hover {
+	text-decoration: none;
 }
 
 /* Badges & notices */

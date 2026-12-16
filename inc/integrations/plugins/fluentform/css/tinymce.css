@@ -1,12 +1,16 @@
-/* Same-origin TinyMCE document inside Fluent Forms 7.x modern admin. */
+/* Same-origin TinyMCE document inside Fluent Forms 7.x modern admin.
+ * Beats FF7 wpEditor.js's injected `html,body{background:#1b1f2a !important;color:#e8eaf0 !important}`. */
+html[data-adminkit-theme],
+html[data-adminkit-theme] body.mce-content-body {
+	background: var( --ak-input-bg ) !important;
+	color: var( --ak-text ) !important;
+}
 body.mce-content-body {
-	background: var( --ak-input-bg );
-	color: var( --ak-text );
 	font-family: var( --ak-font-body );
 	font-size: var( --ak-text-m );
 	line-height: 1.6;
 	caret-color: var( --ak-primary );
 }
 body :where(*) { color: inherit; }
-a:not([style*="color"]) { color: var( --ak-primary-text ); }
+html[data-adminkit-theme] body.mce-content-body a:not([style*="color"]) { color: var( --ak-primary-text ); }
 ::selection { background: var( --ak-primary-subtle ); color: var( --ak-heading ); }

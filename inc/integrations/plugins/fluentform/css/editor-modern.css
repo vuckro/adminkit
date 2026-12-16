@@ -76,6 +76,16 @@ html:is(.fluent_theme_dark, [data-adminkit-theme="dark"]) body.adminkit.ff_edito
 	--ffe-icon-button-hover: var( --ak-hover-bg );
 }
 
+/* Field-type pill (`data-ff-type`, e.g. "E-mail") on the light preview canvas:
+   replace FF7's hardcoded #1A7EFB / #EAF3FF blue with AdminKit's monochrome surface
+   matching the floating `.item-actions` bar on the opposite corner. */
+html body.adminkit.ff_editor_modern #form-editor .panel__body--item[data-ff-type]::before,
+html body.adminkit.ff_editor_modern.fluent_theme_dark #form-editor .panel__body--item[data-ff-type]::before {
+	background-color: var( --ak-surface );
+	color: var( --ak-heading );
+	border: 1px solid var( --ak-border );
+}
+
 
 /* ============================================================
    2. SHELL, TOPBAR & WP CHROME
